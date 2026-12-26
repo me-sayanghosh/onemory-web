@@ -59,7 +59,7 @@ export function route(state) {
   return { line, scenes, letters }
 }
 
-function word({ line, narrow, scene, S }) {
+function word({ line, narrow, scene, S, vw, edge }) {
   const svg = $(narrow ? '.word.narrow' : '.word.wide')
   const b = box(svg), [vx, vy, w] = svg.getAttribute('viewBox').split(' ').map(Number)
   const k = b.w / w
@@ -70,12 +70,15 @@ function word({ line, narrow, scene, S }) {
   pts.forEach((p, i) => { line.width(S + (32 * k - S) * Math.min(1, Math.max(0, (pts.length - i) / tail))).to(p) })
   line.width(S)
   const [x, y] = pts[pts.length - 1], h = scene.hero.bottom - y
-  if (narrow) line.to([x - 34, y + 6], [x - 50, y + 44], [x - 10, y + 90])
+  if (narrow) {
+    const right = vw - edge, gap = Math.min(70, Math.max(34, h * 0.13))
+    line.to([x - 26, y + 3], [x - 40, y + gap * 0.5], [x - 14, y + gap * 0.94], [x + 40, y + gap], [right - 60, y + gap * 1.05], [right - 8, y + gap * 1.6], [right, y + gap * 2.6], [right, scene.hero.bottom - 20])
+  }
   else line.to([x - 46, y + 4], [x - 92, y + 40], [x - 104, y + h * 0.42], [x - 62, y + h * 0.75], [x - 50, scene.hero.bottom])
   line.mark('hero')
 }
 
-function tools({ line, letters, scene, vw, narrow, S }) {
+function tools({ line, letters, scene, vw, narrow, S, edge }) {
   const spans = [...document.querySelectorAll('[data-thread]')]
   const eye = spans.map((el) => {
     const t = letter(el, Number(el.dataset.thread))
@@ -89,10 +92,11 @@ function tools({ line, letters, scene, vw, narrow, S }) {
   const [a, b, d, p] = eye, u = a.size
   const out = scene.tools
   if (narrow) {
-    line.to([a.cx - u * 0.5, a.cy - u * 0.75])
+    const y = box($('.names')).t - 34
+    line.to([vw - edge, y - 40], [vw - edge - 30, y - 6], [a.cx + u * 0.7, y + 4], [a.cx - u * 0.1, y + 14], [a.cx - u * 0.34, y + 46])
   } else {
     const w = box($('.tools .words'))
-    line.to([w.l - vw * 0.075, w.t + w.h * 0.5], [a.cx - u * 0.42, a.cy - u * 0.82])
+    line.to([w.l - vw * 0.09, w.t + w.h * 0.3], [a.cx - u * 0.42, a.cy - u * 0.82])
   }
   line.to([a.cx - u * 0.2, a.cy - u * 0.34], [a.cx, a.cy], [a.cx + u * 0.34, a.cy + u * 0.26], [a.cx + u * 0.95, a.cy + u * 0.36])
   under(a, a.cx, a.cy - u * 0.02, u * 0.5, u * 0.5)
@@ -102,118 +106,170 @@ function tools({ line, letters, scene, vw, narrow, S }) {
   under(d, d.cx - u * 0.3, d.cy + u * 0.04, u * 0.6, u * 0.5)
   line.to([p.cx - u * 0.42, p.cy - u * 0.34], [p.cx - u * 0.02, p.cy - u * 0.02], [p.cx + u * 0.3, p.cy + u * 0.18], [p.cx + u * 0.42, p.cy + u * 0.62])
   under(p, p.cx, p.cy - u * 0.05, u * 0.4, u * 0.36)
+  if (narrow) {
+    const y = scene.tools.bottom - 74
+    line.to([vw - edge, p.cy + u * 1.7], [vw - edge, y - 40], [vw - edge - 40, y], [edge + 70, y + 24])
+  }
 }
 
-function tryIt({ line, scene, vw, narrow, S, edge, state }) {
-  const s = scene.try, tell = box($('#tell')), ask = box($('#question')), yours = $('.ends')
-  const y = tell.b + S / 2 + 12
-  const r = 74
+function tryIt(c) {
+  const { line, scene, vw, narrow, S, edge, state } = c
+  const s = scene.try, tell = box($('#tell')), ask = box($('#question'))
+  const y = tell.b + S / 2 + 12, r = narrow ? 34 : 74, right = vw - edge
+  // Around a corner, from one way to another.
+  const turn = (x, yy, dx, dy, k = r) => line.to([x - dx * k, yy], [x - dx * k * 0.29, yy + dy * k * 0.29], [x, yy + dy * k], [x, yy + dy * (k + 26)])
+  const enter = (x, yy, dx, k = r) => line.to([x, yy - k - 26], [x, yy - k], [x + dx * k * 0.29, yy - k * 0.29], [x + dx * k, yy])
+  const saved = [...document.querySelectorAll('.saved li')], items = saved.map(box), size = S * 1.7
+
   // Down the left margin, then along under both questions.
-  line.to([edge + 60, s.top - 40], [edge, s.top + 60], [edge, y - r])
-    .to([edge + r * 0.29, y - r * 0.29], [edge + r, y])
+  line.to([edge + (narrow ? 14 : 60), s.top - 40], [edge, s.top + 60])
+  enter(edge, y, 1)
+  if (narrow) {
+    const mid = box($('#save')).b + 66, low = ask.b + S / 2 + 12, k = 34
+    turn(right, y, 1, 1); enter(right, mid, -1)
+    line.knot('yours', vw / 2, mid, 0.5, 96, size, state.yours ? 1 : 0)
+    turn(edge, mid, -1, 1); enter(edge, low, 1)
+    line.to([right - 90, low])
+    line.names.field = line.raw.length - 1
+    const x = edge + 42, over = items[0].t - 62
+    turn(right, low, 1, 1); enter(right, over, -1)
+    turn(x, over, -1, 1, k)
+    items.forEach((b, i) => line.knot(saved[i].dataset.id, x, b.t + 24, 0.25, 50, size, 1))
+    line.to([x, items[2].b - 24], [edge + 6, items[2].b + 40], [edge, items[2].b + 110], [edge, s.bottom - 40])
+    return
+  }
   line.to([tell.r - 4, y])
-  const mid = (tell.r + ask.l) / 2
-  line.knot('yours', mid, y, 0, Math.min(110, (ask.l - tell.r) / 2 - 14), S * 1.7, state.yours ? 1 : 0)
-  line.to([ask.l + 4, y], [ask.r - 30, y])
+  line.knot('yours', (tell.r + ask.l) / 2, y, 0, Math.min(110, (ask.l - tell.r) / 2 - 14), size, state.yours ? 1 : 0)
+  line.to([ask.l + 4, y], [Math.min(ask.r - 30, right - 130), y])
   line.names.field = line.raw.length - 1
-  const items = [...document.querySelectorAll('.saved li')].map(box)
-  const low = items[0].t - S * 2.4 - 26
-  const right = vw - edge, R = Math.min(90, (low - y) / 2)
-  line.to([right - R, y], [right - R * 0.29, y + R * 0.29], [right, y + R], [right, low - R], [right - R * 0.29, low - R * 0.29], [right - R, low])
-  const names = [...document.querySelectorAll('.saved li')].map((li) => li.dataset.id)
-  for (let i = items.length - 1; i >= 0; i--) line.knot(names[i], items[i].x, low, 0.5, 96, S * 1.7, 1)
+  const low = items[0].t - S * 2.4 - 26, R = Math.min(90, (low - y) / 2)
+  turn(right, y, 1, 1, R); enter(right, low, -1, R)
+  for (let i = items.length - 1; i >= 0; i--) line.knot(saved[i].dataset.id, items[i].x, low, 0.5, Math.min(96, right - R - items[2].x - 6), size, 1)
   line.to([edge + R, low], [edge + R * 0.29, low + R * 0.29], [edge, low + R], [edge, s.bottom - 40])
 }
 
-function mac({ line, scene, vw, edge, S }) {
+function mac({ line, scene, vw, edge, S, narrow }) {
   const b = box($('.screen')), s = scene.mac
-  const r = 26, foot = b.b + S * 2.6, out = Math.min(76, b.l - edge - 20)
-  line.to([edge, s.top + 90], [edge, b.b - 90], [edge + 26, b.b - 26], [edge + 90, b.b])
-  line.to([b.l - r * 1.4, b.b], [b.l - r * 0.3, b.b - r * 0.3], [b.l, b.b - r * 1.4])
+  const r = narrow ? 18 : 26, foot = b.b + S * 2.6, out = Math.min(76, b.l - edge - (narrow ? 4 : 20)), outR = Math.min(out, vw - b.r - S)
+  line.to([edge, s.top + 90], [edge, b.b - 80], [edge + 18, b.b - 18])
+  if (b.l - edge > 150) line.to([edge + 80, b.b])
+  line.to([b.l - r * 1.5, b.b - 1], [b.l - r * 0.36, b.b - r * 0.36], [b.l, b.b - r * 1.5])
   line.to([b.l, b.t + r]).arc(b.l + r, b.t + r, r, r, 0.5, 0.75).arc(b.r - r, b.t + r, r, r, 0.75, 1)
-  line.to([b.r, b.b - r * 1.4], [b.r + r * 0.3, b.b - r * 0.3], [b.r + r * 1.4, b.b])
-  line.to([b.r + out - 20, b.b]).arc(b.r + out - 20, (b.b + foot) / 2, (foot - b.b) / 2, (foot - b.b) / 2, 0.75, 1.25)
-  line.to([b.l - out + 20, foot]).arc(b.l - out + 20, (b.b + foot) / 2, (foot - b.b) / 2, (foot - b.b) / 2, 0.25, 0.75)
-  line.to([b.l + 40, b.b], [b.r - 40, b.b], [b.r + out, b.b], [vw - edge - 60, b.b + 18], [vw - edge, b.b + 90], [vw - edge, s.bottom - 30])
+  line.to([b.r, b.b - r * 1.4], [b.r + r * 0.3, b.b - r * 0.3])
+  if (!narrow) line.to([b.r + r * 1.4, b.b])
+  line.to([b.r + outR - S, b.b]).arc(b.r + outR - S, (b.b + foot) / 2, (foot - b.b) / 2, (foot - b.b) / 2, 0.75, 1.25)
+  line.to([b.l - out + S, foot]).arc(b.l - out + S, (b.b + foot) / 2, (foot - b.b) / 2, (foot - b.b) / 2, 0.25, 0.75)
+  line.to([b.l + 40, b.b], [b.r - 40, b.b])
+  if (narrow) line.to([vw + 4, b.b + 2], [vw + 14, b.b + 60], [vw - edge, b.b + 130])
+  else if (vw - edge - b.r > 170) line.to([b.r + out, b.b], [vw - edge - 60, b.b + 18], [vw - edge, b.b + 90])
+  else line.to([b.r + 14, b.b], [vw - edge - 20, b.b + 14], [vw - edge, b.b + 74])
+  line.to([vw - edge, s.bottom - 30])
 }
 
-function meaning({ line, scene, vw, edge, S }) {
+function meaning({ line, scene, vw, edge, S, narrow }) {
   const a = box($('#u1')), b = box($('#u2'))
   const ya = a.b + S * 0.35, yb = b.b + S * 0.35
-  const R = 60
+  const R = narrow ? 26 : 60
   line.to([vw - edge, ya - R], [vw - edge - R * 0.29, ya - R * 0.29], [vw - edge - R, ya])
   line.to([a.r, ya], [a.l, ya])
-  const left = Math.min(a.l - 60, b.l - 40)
-  line.to([a.l - 80, ya + 8], [(a.l + edge) / 2, ya + (yb - ya) * 0.28], [edge + 20, ya + (yb - ya) * 0.62], [edge + 6, yb - 34], [Math.max(edge + 40, b.l - 60), yb])
+  const k = narrow ? 0.4 : 1
+  line.to([edge + 120 * k, ya + 10 * k], [edge + 34 * k, ya + 46 * k], [edge, ya + 130 * k], [edge, yb - 110 * k], [edge, yb - 70 * k], [edge + 20 * k, yb - 18 * k], [Math.min(edge + 70 * k, b.l - 8), yb])
   line.to([b.l, yb], [b.r, yb])
-  line.to([b.r + 90, yb + 10], [vw - edge - 110, yb + 60], [vw - edge, yb + 170])
+  if (narrow) line.to([vw - edge - 60, yb + 6], [vw - edge - 10, yb + 40], [vw - edge, yb + 100])
+  else line.to([b.r + 90, yb + 10], [vw - edge - 110, yb + 60], [vw - edge, yb + 170])
 }
 
-function change({ line, scene, vw, edge, S, state }) {
+function change({ line, scene, vw, edge, S, state, narrow }) {
   const one = box($('#v1')), two = box($('#v2'))
   // The string crosses out what is no longer so and runs under what is.
   const cross = (b) => b.y + b.h * 0.06, under = (b) => b.b + S * 0.1
   const y1 = state.undone ? under(one) : cross(one)
   const y2 = state.undone ? cross(two) : under(two)
-  const R = Math.min(70, (y1 - scene.change.top) / 2)
+  const R = narrow ? 16 : 70, k = narrow ? 0.3 : 1
   line.to([vw - edge, y1 - R], [vw - edge - R * 0.29, y1 - R * 0.29], [vw - edge - R, y1])
-  line.to([one.r + 18, y1], [one.x, y1], [one.l - 10, y1])
+  line.to([Math.min(one.r + 18, vw - edge - R), y1], [one.x, y1], [one.l - 10, y1])
   const mid = (y1 + y2) / 2, x = one.l - 10
-  line.to([Math.min(x - 24, edge + 40), y1 + 14], [edge, mid], [Math.min(x - 24, edge + 40), y2 - 14])
-  line.to([two.l - 10, y2], [two.x, y2], [two.r + 18, y2])
-  line.to([two.r + 90, y2 + 12], [Math.min(vw - edge - 60, two.r + 210), y2 + 90], [vw - edge, y2 + 230], [vw - edge, scene.change.bottom - 30])
+  if (narrow) line.to([edge + 4, y1 + 12], [edge, mid], [edge + 4, y2 - 12])
+  else line.to([Math.min(x - 24, edge + 40), y1 + 14], [edge, mid], [Math.min(x - 24, edge + 40), y2 - 14])
+  line.to([two.l - 10 * k, y2], [two.x, y2], [Math.min(two.r + 18, vw - edge - 24), y2])
+  if (narrow) line.to([vw - edge - 2, y2 + 22])
+  else line.to([Math.min(two.r + 90, vw - edge - 90), y2 + 6], [Math.min(vw - edge - 26, two.r + 230), y2 + 56])
+  line.to([vw - edge, y2 + 190 * k], [vw - edge, scene.change.bottom - 30])
 }
 
-function projects({ line, scene, vw, edge }) {
+function projects({ line, scene, vw, edge, narrow }) {
   const items = [...document.querySelectorAll('.lassos li')].map(box)
-  line.to([vw - edge, scene.projects.top + 90])
-  for (let i = 2; i >= 0; i--) {
-    const b = items[i], rx = Math.min(b.w * 0.5, b.h * 1.05), ry = b.h * 0.47
-    // In at the top right, once around against the clock, and out at the top left over its own start.
-    line.arc(b.x, b.y, rx, ry, -0.14, -1.3, 0.012 * (i - 1))
-    if (i) {
-      const n = items[i - 1]
-      line.to([(b.l + n.r) / 2 - 14, (b.t + n.t) / 2 + b.h * 0.1])
-    }
+  // Like the mark: in from one side, once around, and out to the other side over its own start.
+  const lasso = (b, side) => {
+    const rx = Math.min(b.w * 0.49, 250), ry = b.h * 0.46, P = (x, y) => [b.x + rx * x * side, b.y + ry * y]
+    line.to(P(0.62, -1.34), P(0.34, -1.12), P(-0.1, -0.93), P(-0.66, -0.7), P(-0.97, -0.2), P(-0.93, 0.36), P(-0.6, 0.8), P(0, 1),
+      P(0.6, 0.8), P(0.93, 0.36), P(0.97, -0.2), P(0.66, -0.7), P(0.1, -0.93), P(-0.34, -1.12), P(-0.62, -1.34))
   }
+  if (narrow) {
+    line.to([vw - edge, scene.projects.top + 60], [vw - edge, items[0].t - 70], [vw - edge - 22, items[0].t - 40])
+    items.forEach((b, i) => {
+      const side = i % 2 ? -1 : 1, out = side > 0 ? edge : vw - edge
+      lasso(b, side)
+      line.to([out + side * 8, b.t - 6], [out, b.y - 20])
+      const n = items[i + 1]
+      if (n) line.to([out, b.b - 10], [out + side * 18, b.b + 22], [out + side * 46, b.b + 36])
+    })
+    line.to([edge, scene.projects.bottom - 40])
+    return
+  }
+  line.to([vw - edge, scene.projects.top + 90])
+  for (let i = items.length - 1; i >= 0; i--) lasso(items[i], 1)
   const b = items[0]
-  line.to([edge + 24, b.t + b.h * 0.24], [edge, b.y + 40], [edge, scene.projects.bottom - 40])
+  line.to([edge + 26, b.t - 6], [edge, b.y], [edge, scene.projects.bottom - 40])
 }
 
-function everywhere({ line, scene, vw, edge, S }) {
-  const p = box($('.phone')), s = scene.everywhere, r = 44
+function everywhere({ line, scene, vw, edge, S, narrow }) {
+  const p = box($('.phone')), s = scene.everywhere, r = narrow ? 36 : 44
+  if (narrow) {
+    line.to([edge, p.t - 90], [edge + 14, p.t - 24], [p.l + r, p.t])
+      .arc(p.r - r, p.t + r, r, r, 0.75, 1).arc(p.r - r, p.b - r, r, r, 0, 0.25).arc(p.l + r, p.b - r, r, r, 0.25, 0.5)
+    line.to([p.l, p.t + 120], [p.l - 8, p.t + 76], [(p.l + edge) / 2, p.t + 62], [edge + 3, p.t + 84], [edge, p.t + 140], [edge, s.bottom - 50], [edge + 30, s.bottom + 6])
+    return
+  }
   const w = box($('.everywhere .words'))
   const low = Math.max(w.b, p.b) + 64
   line.to([edge, low - 110], [edge + 34, low - 28], [edge + 130, low], [p.l - 90, low], [p.l - 20, low - 22], [p.l, low - 100])
   line.to([p.l, p.t + r]).arc(p.l + r, p.t + r, r, r, 0.5, 0.75).arc(p.r - r, p.t + r, r, r, 0.75, 1)
   line.arc(p.r - r, p.b - r, r, r, 0, 0.25).arc(p.l + r, p.b - r, r, r, 0.25, 0.44)
-  line.to([p.l - 40, p.b - r - 70], [p.l - 90, p.b - 60], [p.l - 60, low + 40], [p.l - 160, s.bottom - 10])
+  line.to([p.l - 40, p.b - r - 70], [p.l - 90, p.b - 60], [p.l - 84, low + 46], [p.l - 150, s.bottom - 6])
 }
 
-function all({ line, scene, S }) {
+function all({ line, scene, S, narrow, vw, edge }) {
   const b = box($('.coil')), R = b.w / 2 - S, gap = S * 1.72, turns = Math.min(7, Math.floor((R - S * 2.4) / gap))
-  const from = -0.19
-  for (let i = 0; i <= turns * 26; i++) {
-    const t = i / 26, a = (from + t) * Math.PI * 2, rr = R - gap * t
-    line.to([b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr])
-  }
+  // It arrives from the phone, on the right, and is laid against the clock; on a phone it comes from the left.
+  const way = narrow ? 1 : -1, from = narrow ? -0.19 : -0.27
+  const at = (t, r) => { const a = (from + way * t) * Math.PI * 2; return [b.x + Math.cos(a) * r, b.y + Math.sin(a) * r] }
+  if (!narrow) line.to([b.x + R * 0.98, b.y - R * 1.22], [b.x + R * 0.5, b.y - R * 1.02])
+  for (let i = 0; i <= turns * 26; i++) line.to(at(i / 26, R - gap * i / 26))
   // Out from the middle, over all its turns.
-  const a = (from + turns) * Math.PI * 2, rr = R - gap * turns
-  line.to([b.x + Math.cos(a + 0.9) * rr * 0.7, b.y + Math.sin(a + 0.9) * rr * 0.7], [b.x + R * 0.36, b.y + R * 0.52], [b.x + R * 0.56, b.y + R * 1.1])
+  line.to(at(turns + 0.14, (R - gap * turns) * 0.7), [b.x + R * 0.36, b.y + R * 0.52], [b.x + R * (narrow ? 0.7 : 0.56), b.y + R * 1.1])
+  if (narrow) line.to([vw - edge - 16, b.b + 44], [vw - edge, b.b + 110], [vw - edge, scene.all.bottom - 30])
 }
 
-function get({ line, scene, vw, edge }) {
+function get({ line, scene, vw, edge, narrow }) {
   const b = box($('.loop')), k = b.w / 256, P = (x, y) => [b.l + x * k, b.t + y * k]
   // The mark: once around a finger.
+  const mark = fromSvg('M80 32C96 64 116 82 142 92C186 108 207 138 204 168C199 204 164 226 128 226C86 226 52 194 52 156C52 120 80 98 114 90C142 80 164 62 178 30', 12)
   const S = line.w
-  line.to([b.l - 60, b.t - 50])
-  line.width(S * 1.15).to(P(60, 6)).width(S * 1.6)
-  for (const p of fromSvg('M80 32C96 64 116 82 142 92C186 108 207 138 204 168C199 204 164 226 128 226C86 226 52 194 52 156C52 120 80 98 114 90C142 80 164 62 178 30', 12)) line.to(P(...p))
-  line.width(S * 1.3).to(P(200, -6)).width(S).to(P(240, 0), [Math.min(vw - edge, b.r + 30), b.t + b.h * 0.3], [vw - edge, b.b], [vw - edge, scene.get.bottom - 20])
+  if (narrow) {
+    line.to([vw - edge, b.t - 120], [vw - edge, b.t - 74], [vw - edge - 24, b.t - 36]).width(S * 1.3).to(P(222, -4)).width(S * 1.7)
+    for (const p of mark.reverse()) line.to(P(...p))
+    line.width(S * 1.3).to(P(58, -2)).width(S).to(P(24, -8), [edge + 6, b.t + 30], [edge, b.t + 110], [edge, scene.get.bottom - 20])
+    return
+  }
+  line.to([b.l - 90, b.t - 66]).width(S * 1.3).to(P(44, -10)).width(S * 1.6)
+  for (const p of mark) line.to(P(...p))
+  line.width(S * 1.3).to(P(200, -8)).width(S).to(P(232, -14), [Math.min(vw - edge - 14, b.r + 20), b.t + b.h * 0.2], [vw - edge, b.t + b.h * 0.62], [vw - edge, scene.get.bottom - 20])
 }
 
-function foot({ line, scene, vw, edge, S }) {
-  const s = scene.foot, e = box($('#end')), n = box($('.foot nav'))
+function foot({ line, scene, vw, edge, narrow }) {
+  const s = scene.foot, e = box($('#end'))
   const y = e.b + 14
-  line.to([vw - edge - 10, s.top + 50], [vw - edge - 60, y - 60], [vw - edge - 150, y], [e.r + 160, y], [e.r, y], [e.l, y])
+  if (narrow) line.to([edge, s.top + 60], [edge, y - 70], [edge, y - 36], [edge + 10, y - 10], [edge + 34, y], [e.r, y])
+  else line.to([vw - edge - 10, s.top + 50], [vw - edge - 60, y - 60], [vw - edge - 150, y], [e.r + 160, y], [e.r, y], [e.l, y])
 }

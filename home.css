@@ -17,14 +17,14 @@ h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 .word { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--cobalt); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; }
 .word.narrow { display: none; }
 .js.moves .word, .strung .word { visibility: hidden; }
-.lead { max-width: min(46%, 41rem); }
-.say { font-weight: 800; font-size: clamp(1.75rem, 3.05vw, 3.1rem); letter-spacing: -0.035em; line-height: 1.06; }
+.lead { max-width: min(46%, 46rem); }
+.say { font-weight: 800; font-size: clamp(1.75rem, 3.35vw, 3.5rem); letter-spacing: -0.035em; line-height: 1.06; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 24px; }
 .hint { position: absolute; right: var(--m); bottom: clamp(30px, 5.5vh, 64px); font-weight: 600; padding: 1em 0; }
 
 /* The tools */
 .tools { padding-top: clamp(90px, 11vw, 180px); padding-bottom: clamp(160px, 19vw, 320px); }
-.tools .words { margin-left: auto; margin-right: 3vw; max-width: 37rem; }
+.tools .words { margin-left: 47vw; max-width: 37rem; }
 .names { font-weight: 800; font-size: 17.4vw; line-height: 1; letter-spacing: -0.055em; margin-top: clamp(50px, 8vw, 130px); }
 .names li { line-height: 0.98; }
 .names li:nth-child(even) { text-align: right; }
@@ -55,7 +55,7 @@ h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 
 /* Your Mac */
 .mac { padding-block: clamp(130px, 13vw, 210px) clamp(110px, 11vw, 180px); }
-.screen { width: min(100%, 1010px); margin-inline: auto; aspect-ratio: 16 / 9.6; display: flex; flex-direction: column; justify-content: center; padding: 6% 8%; }
+.screen { width: min(82%, 1010px); margin-inline: auto; aspect-ratio: 16 / 9.6; display: flex; flex-direction: column; justify-content: center; padding: 6% 8%; }
 .screen p { margin-top: 26px; font-size: clamp(1.1875rem, 1.75vw, 1.5rem); max-width: 27em; }
 .beside { max-width: 23em; margin: clamp(90px, 9vw, 140px) auto 0; text-align: center; }
 
@@ -79,8 +79,8 @@ html:not(.js) #undo { display: none; }
 
 /* Projects */
 .projects { padding-block: clamp(100px, 11vw, 180px) clamp(120px, 13vw, 220px); }
-.lassos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; margin-top: clamp(60px, 7vw, 120px); text-align: center; }
-.lassos li { padding: clamp(60px, 6.5vw, 100px) 12px; }
+.lassos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; align-items: start; margin-top: clamp(60px, 7vw, 120px); text-align: center; }
+.lassos li { height: clamp(210px, 21vw, 330px); padding: 3% 14% 0; display: flex; flex-direction: column; justify-content: center; }
 .lassos li:nth-child(1) { margin-top: 9vw; }
 .lassos li:nth-child(2) { margin-top: 1vw; }
 .lassos li:nth-child(3) { margin-top: 11vw; }
@@ -104,14 +104,56 @@ html:not(.js) #undo { display: none; }
 .get .go { margin-top: 34px; }
 .get .words .go + p { margin-top: 18px; font-size: 1.1875rem; }
 .get .go .button { font-size: 1.375rem; }
-.loop { width: min(100%, 480px); aspect-ratio: 1; justify-self: end; }
+.loop { width: min(100%, 560px); aspect-ratio: 1; justify-self: end; }
 
 @media (max-width: 760px) {
   .top { padding-inline: 20px; }
   .word.wide { display: none; }
   .word.narrow { display: block; }
-  .hero { padding-inline: 20px; padding-top: 96px; }
+  .hero { padding-inline: 20px; padding-top: 92px; padding-bottom: 26px; min-height: 590px; }
   .lead { max-width: none; }
-  .say { font-size: clamp(1.75rem, 7.6vw, 2.5rem); }
+  .say { font-size: clamp(1.75rem, 8vw, 2.6rem); }
+  .go { margin-top: 18px; gap: 4px 24px; }
   .hint { display: none; }
+
+  .tools { padding-bottom: 170px; }
+  .tools .words { margin-inline: 0; }
+  .names { font-size: 21.4vw; margin-top: 90px; }
+  .names li { line-height: 1.12; }
+  .names li:nth-child(3) { padding-left: 0; }
+  .names li:nth-child(even) { margin-right: -10px; }
+  .names li:nth-child(odd) { margin-left: -8px; }
+  .after { margin-left: 0; margin-top: 56px; }
+
+  .ends { display: block; margin-top: 54px; }
+  .end textarea { font-size: 1.9rem; }
+  .end .button { margin-top: 34px; }
+  .yours { height: 2.6em; padding: 0; margin: 132px 0 62px; }
+  .answer { min-height: 11em; }
+  .saved { display: block; margin-top: 120px; }
+  .saved li { text-align: left; padding: 0 0 0 86px; min-height: 118px; }
+  .fine { margin-top: 26px; }
+
+  .mac { padding-block: 110px 100px; }
+  .screen { width: auto; margin-left: 24px; margin-right: 0; aspect-ratio: auto; min-height: 400px; padding: 40px 12px 40px 26px; }
+  .beside { margin-top: 84px; text-align: left; margin-left: 24px; }
+
+  .q { font-size: 11.6vw; }
+  .a { font-size: 11.6vw; }
+  .versions { font-size: 7.2vw; }
+  .versions p + p { margin-top: 1.5em; }
+  .change .words { margin-left: 0; }
+
+  .lassos { display: block; margin-top: 76px; }
+  .lassos li { width: 270px; height: 200px; padding: 10px 40px 0; }
+  .lassos li + li { margin-top: 74px; }
+  .lassos li:nth-child(1), .lassos li:nth-child(3) { margin-left: 4px; }
+  .lassos li:nth-child(1) { margin-top: 0; }
+  .lassos li:nth-child(2) { margin-left: auto; margin-top: 74px; }
+  .lassos li:nth-child(3) { margin-top: 74px; }
+
+  .everywhere, .all, .get { display: block; }
+  .phone { margin: 120px auto 40px; width: 250px; }
+  .coil { width: 280px; margin: 0 auto 70px; }
+  .loop { width: 260px; margin: 84px auto 0; }
 }

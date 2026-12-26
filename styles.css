@@ -42,11 +42,12 @@ a:hover { text-decoration-thickness: 0.16em; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.14em; }
 
 .button { display: inline-block; border: 0; cursor: pointer; font: 700 1.125rem/1 Onest, system-ui, sans-serif; letter-spacing: -0.01em; color: var(--white); background: var(--cobalt); padding: 1.05em 1.5em 1.1em; border-radius: 999px; text-decoration: none; transition: background-color .15s; }
-.button:hover { background: var(--ink); }
+.button:active { background: var(--ink); }
+@media (hover: hover) { .button:hover { background: var(--ink); } .button.sun:hover { background: var(--white); } }
 .button:active { transform: translateY(1px); }
 .button:focus-visible { outline-color: var(--ink); border-radius: 999px; }
 .button.sun { background: var(--marigold); color: var(--ink); }
-.button.sun:hover { background: var(--white); }
+.button.sun:active { background: var(--white); }
 .button.sun:focus-visible { outline-color: var(--white); }
 .plain { font-weight: 700; padding: 0.8em 0; display: inline-block; }
 

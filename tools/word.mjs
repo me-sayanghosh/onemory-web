@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const X = -130
 const TALL = 1.3      // on one line the letters are drawn taller, to fill the window
+const STACKED = 1.2
 const K = 0.5523
 
 export function pen(tall = 1) {
@@ -99,7 +100,7 @@ export function wide() {
 }
 
 export function narrow() {
-  const p = pen(), low = 262
+  const p = pen(STACKED), low = 262
   one(p, 0, 40)
   const x = p.x
   p.C(x + 60, 0, x + 104, 4, x + 104, 34)

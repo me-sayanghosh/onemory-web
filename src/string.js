@@ -4,6 +4,8 @@
 const HOLD = 105        // how firmly the string wants back to its line
 const DRAG = 5.2        // how quickly it comes to rest
 const STEP = 1 / 120
+const FASTEST = 22      // steps of a point in one 120th of a second
+const SLACK = 260       // how many points on either side a hand can draw from
 const PAD = 140         // canvas above and below the window, so that fast scrolling never shows an edge
 
 export class Rope {
@@ -142,45 +144,49 @@ export class Rope {
 
   #move(top, bottom) {
     const { x, y, px, py, hx, hy, count, grab, live } = this
-    const damp = Math.exp(-DRAG * STEP), dt2 = STEP * STEP
-    let speed = 0
+    const damp = Math.exp(-(grab ? DRAG * 1.8 : DRAG) * STEP), dt2 = STEP * STEP
+    let speed = 0, hand = null
+    if (grab) {
+      // Near its place the string follows the hand; further out it pulls back.
+      const dx = grab.x - hx[grab.j], dy = grab.y - hy[grab.j], d = Math.hypot(dx, dy) || 1, free = this.vh * 0.34
+      const far = d <= free ? 1 : (free + (d - free) * 0.55) / d
+      hand = [hx[grab.j] + dx * far, hy[grab.j] + dy * far]
+    }
     for (let j = 0; j < count; j++) {
-      const on = (hy[j] > top && hy[j] < bottom) || (grab && Math.abs(j - grab.j) < 400)
+      const on = (hy[j] > top && hy[j] < bottom) || (grab && Math.abs(j - grab.j) < SLACK)
       live[j] = on ? 1 : 0
       if (!on) { x[j] = px[j] = hx[j]; y[j] = py[j] = hy[j]; continue }
       let k = HOLD
-      if (grab) { const d = (j - grab.j) / 34; k *= 1 - 0.86 * Math.exp(-d * d) }
-      const vx = (x[j] - px[j]) * damp, vy = (y[j] - py[j]) * damp
+      if (grab) { const d = (j - grab.j) / 46; k *= 1 - 0.8 * Math.exp(-d * d) }
+      let vx = (x[j] - px[j]) * damp, vy = (y[j] - py[j]) * damp
+      const v = Math.hypot(vx, vy)
+      if (v > FASTEST) { vx *= FASTEST / v; vy *= FASTEST / v }
       px[j] = x[j]; py[j] = y[j]
       x[j] += vx + (hx[j] - x[j]) * k * dt2
       y[j] += vy + (hy[j] - y[j]) * k * dt2
-      const s = Math.abs(vx) + Math.abs(vy)
-      if (s > speed) speed = s
+      if (v > speed) speed = v
     }
+    // Two neighbours may come closer, but never go further apart than the string is long.
     const tie = (a, b, wa, wb) => {
-      const rest = Math.hypot(hx[b] - hx[a], hy[b] - hy[a]) * 1.015
+      const rest = Math.hypot(hx[b] - hx[a], hy[b] - hy[a]) * 1.02
       const dx = x[b] - x[a], dy = y[b] - y[a], d = Math.hypot(dx, dy)
-      if (d <= rest || d < 1e-6) return false
-      const f = (d - rest) / d / (wa + wb)
+      if (d <= rest || d < 1e-6) return
+      const f = (d - rest) / d
       x[a] += dx * f * wa; y[a] += dy * f * wa
       x[b] -= dx * f * wb; y[b] -= dy * f * wb
-      return true
     }
-    if (grab) {
-      const g = grab.j
-      for (let round = 0; round < 7; round++) {
-        x[g] = grab.x; y[g] = grab.y
-        // Outwards from the hand, so that a pull runs along the string at once.
-        for (let j = g; j < count - 1; j++) { if (live[j] && live[j + 1] && !tie(j, j + 1, j === g ? 0 : 0.35, 0.65) && j > g + 60) break }
-        for (let j = g; j > 0; j--) { if (live[j] && live[j - 1] && !tie(j, j - 1, j === g ? 0 : 0.35, 0.65) && j < g - 60) break }
-      }
-      x[g] = grab.x; y[g] = grab.y
-    } else {
-      for (let round = 0; round < 3; round++) {
+    const g = grab ? grab.j : -1
+    for (let round = grab ? 10 : 3; round > 0; round--) {
+      if (grab) {
+        x[g] = hand[0]; y[g] = hand[1]
+        for (let j = g; j < count - 1 && j < g + SLACK; j++) if (live[j] && live[j + 1]) tie(j, j + 1, j === g ? 0 : 0.5, j === g ? 1 : 0.5)
+        for (let j = g; j > 0 && j > g - SLACK; j--) if (live[j] && live[j - 1]) tie(j, j - 1, j === g ? 0 : 0.5, j === g ? 1 : 0.5)
+      } else {
         for (let j = 0; j < count - 1; j++) if (live[j] && live[j + 1]) tie(j, j + 1, 0.5, 0.5)
         for (let j = count - 1; j > 0; j--) if (live[j] && live[j - 1]) tie(j, j - 1, 0.5, 0.5)
       }
     }
+    if (grab) { x[g] = hand[0]; y[g] = hand[1] }
     return speed
   }
 
@@ -225,7 +231,7 @@ export class Rope {
     }
     const shown = this.scenes.filter((s) => s.bottom > top && s.top < top + this.ch)
     const seen = (a) => { const j = Math.round(head - a); return j >= 0 && j < count && y[j] > lo && y[j] < hi }
-    const overs = line.over.filter((o) => (o.knot ? o.knot.tied > 0.3 : true) && seen((o.a + o.b) / 2))
+    const overs = line.over.filter((o) => (o.knot ? o.knot.tied > 0.62 : true) && seen((o.a + o.b) / 2))
     for (const s of shown) {
       g.setTransform(dpr, 0, 0, dpr, 0, -top * dpr)
       g.save()
@@ -236,10 +242,11 @@ export class Rope {
         const a = Math.min(count - 1, Math.round(head - o.a)), b = Math.max(0, Math.round(head - o.b))
         if (a <= b) continue
         g.globalCompositeOperation = 'destination-out'
-        this.#stroke(a, b, s, Math.max(5, Math.min(9, this.#wide(b) * 0.36)))
+        this.#stroke(a, b, s, Math.max(3.5, Math.min(6, this.#wide(b) * 0.2)))
         g.globalCompositeOperation = 'source-over'
-        this.#stroke(Math.min(count - 1, a + 1), Math.max(0, b - 1), s, 0)
-        this.#twist(a, b, s, false)
+        const past = o.knot ? 4 : 1
+        this.#stroke(Math.min(count - 1, a + past), Math.max(0, b - past), s, 0)
+        this.#twist(Math.min(count - 1, a + past), Math.max(0, b - past), s, false)
       }
       g.restore()
     }
