@@ -60,7 +60,11 @@
         <dt>Claude Desktop</dt><dd><code>~/Library/Application Support/Claude/claude_desktop_config.json</code></dd>
         <dt>Cursor</dt><dd><code>~/.cursor/mcp.json</code></dd>
         <dt>Codex</dt><dd><code>~/.codex/config.toml</code></dd>
+        <dt>OpenCode</dt><dd><code>~/.config/opencode/opencode.json</code></dd>
+        <dt>Devin</dt><dd>its <code>mcp_config.json</code></dd>
       </dl>
+      <h3>Save sessions by itself</h3>
+      <p>This is a choice of its own for every tool in the list but Claude Desktop. With it, the tool begins each session with what you remember about the project, and at the end saves the last few messages. Things that look like passwords or keys are taken out first, but that catches common forms only, so leave it off where you work with secrets.</p>
       <h3>Any other tool that speaks MCP</h3>
       <p>Under <b>Any other tool</b> the window copies what it needs: the address, usually <code>http://127.0.0.1:4277/mcp</code>, and a key that goes in as a bearer token. The key opens your whole memory, so paste it into that tool’s settings and nowhere else.</p>
       <h3>See whether it works</h3>

@@ -34,7 +34,9 @@ function margin() {
   const h1 = box($('h1 span')), knots = [...document.querySelectorAll('[data-knot]')].map(box)
   const all = scenes(), last = all[all.length - 1], end = box($('#end'))
   const x = narrow ? 24 : Math.max(44, knots[0].l * 0.5), y = h1.b + S * 0.4
-  line.to([vw + 30, y - 90], [vw - 60, y - 14], [Math.max(h1.r + 40, vw * 0.6), y + 4], [h1.r, y], [Math.max(h1.l + 60, x + 120), y])
+  // From the right edge to under the heading, always leftwards, however long the heading is.
+  const into = Math.min(Math.max(h1.r + 40, vw * 0.6), vw - 96)
+  line.to([vw + 30, y - 90], [vw - 50, y - 14], [into, y + 4], [Math.min(h1.r, into - 24), y], [Math.max(h1.l + 60, x + 120), y])
   line.to([x + 50, y + 4], [x + 13, y + 24], [x, y + 70], [x, y + 110])
   for (const k of knots) line.knot('', x, k.t + Math.min(k.h, 60) / 2, 0.25, narrow ? 48 : 84, S * (narrow ? 1.5 : 1.7), 1)
   const low = end.b + 14, edge = narrow ? 13 : x

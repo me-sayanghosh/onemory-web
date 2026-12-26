@@ -1,4 +1,4 @@
-// Serves the site at http://127.0.0.1:4190 with the headers and redirects Cloudflare Pages will send.
+// Serves the site at http://127.0.0.1:4180 with the headers and redirects Cloudflare Pages will send.
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { join, normalize, extname } from 'node:path'
@@ -28,7 +28,7 @@ export function headersFor(rules, path) {
   return out
 }
 
-export async function serve(port = 4190) {
+export async function serve(port = 4180) {
   const server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
     const rules = readHeaders(await readFile(join(root, '_headers'), 'utf8'))
@@ -56,7 +56,7 @@ export async function serve(port = 4190) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT) || 4190
+  const port = Number(process.env.PORT) || 4180
   await serve(port)
   console.log(`http://127.0.0.1:${port}`)
 }

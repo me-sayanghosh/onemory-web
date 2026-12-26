@@ -4,7 +4,7 @@ The page for [Onemory](https://github.com/me-sayanghosh/onemory-releases), one m
 computer. Plain HTML, CSS and JavaScript: no dependencies and no build step.
 
 ```sh
-npm start        # http://127.0.0.1:4190, with the headers and redirects of the real site
+npm start        # http://127.0.0.1:4180, with the headers and redirects of the real site
 npm test         # links, pages, headers, words, the string, and what the demonstration finds
 npm run deploy   # tests, then publishes to Cloudflare Pages
 ```
