@@ -44,3 +44,26 @@ test('what GitHub says about the newest version', () => {
   assert.equal(read(403).state, 'unknown')
   assert.equal(read(200, { ...out, tag_name: '<img>' }).state, 'unknown')
 })
+
+test('the string goes to sleep, also when it was put down without moving at all', async () => {
+  const { Rope } = await import('../src/string.js')
+  let next = null, now = 1000
+  const any = new Proxy(() => {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : any), apply: () => any, set: () => true })
+  const was = [globalThis.window, globalThis.document, globalThis.requestAnimationFrame, performance.now]
+  globalThis.window = { scrollY: 0, devicePixelRatio: 1 }
+  globalThis.document = { documentElement: { scrollHeight: 1000 }, createElement: () => ({ getContext: () => any, style: {} }) }
+  globalThis.requestAnimationFrame = (f) => { next = f }
+  performance.now = () => now
+  try {
+    const rope = new Rope({ getContext: () => any, style: {} }, { still: false })
+    const line = new Line(8).to([0, 100], [300, 140], [600, 100]).mark('all').build(scene)
+    rope.draw = () => {}
+    rope.size(800, 600)
+    rope.lay(line, scene)
+    rope.pull(line.n - 1, line.n)
+    rope.snap()
+    // A fast screen: most frames come between two steps.
+    for (let i = 0; i < 600 && rope.awake; i++) { now += 1000 / 144; next(now) }
+    assert.equal(rope.awake, false)
+  } finally { [globalThis.window, globalThis.document, globalThis.requestAnimationFrame, performance.now] = was }
+})

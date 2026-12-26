@@ -195,19 +195,19 @@ export class Rope {
     const top = window.scrollY - PAD, bottom = window.scrollY + this.vh + PAD
     this.onframe?.(now)
     this.#homes(now)
-    let speed = 0
+    let speed = 0, idle = false
     if (this.still) {
       for (let j = 0; j < this.count; j++) { this.x[j] = this.hx[j]; this.y[j] = this.hy[j] }
     } else {
       this.debt = Math.min(this.debt + (now - this.last) / 1000, STEP * 6)
+      idle = this.debt < STEP   // on a fast screen some frames come between two steps and say nothing about rest
       while (this.debt >= STEP) { speed = Math.max(speed, this.#move(top - 200, bottom + 200)); this.debt -= STEP }
-      if (speed === 0 && this.debt > 0) speed = 1
     }
     this.last = now
     this.draw()
     this.frames.push(performance.now() - begun)
     if (this.frames.length > 600) this.frames.shift()
-    this.calm = speed < 0.02 ? this.calm + 1 : 0
+    if (!idle) this.calm = speed < 0.02 ? this.calm + 1 : 0
     if (this.calm > 8 && now > this.busy && !this.pulses.length && !this.grab) { this.awake = false; return }
     requestAnimationFrame(this.frame)
   }
