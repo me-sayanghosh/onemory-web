@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy, Onemory</title>
+  <meta name="description" content="Your memories stay in a file on your computer. What your AI tools see, what an online copy means, and what this website does.">
+  <link rel="canonical" href="https://onemory.pages.dev/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onemory">
+  <meta property="og:title" content="Privacy, Onemory">
+  <meta property="og:description" content="Your memories stay in a file on your computer. What your AI tools see, what an online copy means, and what this website does.">
+  <meta property="og:url" content="https://onemory.pages.dev/privacy/">
+  <meta property="og:image" content="https://onemory.pages.dev/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The word onemory written with one cobalt string on marigold.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFC21A">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/page.css">
+  <script src="/src/boot.js"></script>
+  <script type="module" src="/src/page.js"></script>
+</head>
+<body class="privacy">
+  <a class="skip" href="#main">Skip to the words</a>
+  <canvas id="string" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="mark" href="/" aria-label="Onemory, first page"><img src="/assets/mark.svg" width="40" height="40" alt=""></a>
+    <nav aria-label="Pages">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="/download/">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="band" data-scene="band" data-ground="marigold"><h1><span>Privacy</span></h1></div>
+    <article class="reading" data-scene="reading" data-ground="white">
+      <p class="first">Your memories are kept in a file on your computer. There is no Onemory account, and Onemory sends nothing out by itself.</p>
+
+      <h2 id="app" data-knot>The app</h2>
+      <p>The file is in your Library folder. Onemory answers only to programs on the same computer, and only with a key made on that computer. The model that finds your memories runs there too.</p>
+      <p>Onemory does not encrypt the file. Someone who can use your Mac as you can read it.</p>
+      <p>“Check for updates” asks GitHub for the newest version, and only when you click it.</p>
+
+      <h2 id="tools" data-knot>Your AI tools see what they recall</h2>
+      <p>When a tool you connected looks something up, what it finds becomes part of your conversation. It then goes wherever that tool sends conversations: to Anthropic from Claude, to OpenAI from Codex, and so on. Their privacy terms apply to it.</p>
+      <p>Every tool you connect can read and change your whole memory. Connect only tools you trust, and keep passwords, keys and card numbers out of it.</p>
+
+      <h2 id="online" data-knot>If you use it everywhere</h2>
+      <p>This is optional. If you put a second copy online, it lies in your own Cloudflare account. Cloudflare then holds your memories, and its AI models read them to sort and find them. The people who make Onemory cannot see into your account.</p>
+
+      <h2 id="site" data-knot>This website</h2>
+      <p>It has no trackers, no analytics, no cookies and no accounts. Its fonts and pictures come from the same address as its pages.</p>
+      <p>What you type into the demonstration on the first page stays in that page and is gone when you leave it.</p>
+      <p>The download page asks GitHub which version is the newest, so GitHub sees your internet address there, as it does when you download. The site is made to be served by Cloudflare, which sees the address of everyone who asks it for a page, as any host does.</p>
+
+      <h2 id="ask" data-knot>Questions</h2>
+      <p>Ask them on <a href="https://github.com/me-sayanghosh/onemory-releases/issues">GitHub</a>. Issues are public, so leave out your memories and anything private.</p>
+    </article>
+  </main>
+
+  <footer class="foot" data-scene="foot" data-ground="ink">
+    <nav aria-label="All pages">
+      <a href="/download/">Download</a>
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="https://github.com/me-sayanghosh/onemory-releases">Releases on GitHub</a>
+    </nav>
+    <p class="credit">Built from <a href="https://github.com/rahilp/second-brain-cloudflare">Second Brain by Rahil Pirani</a>, under the MIT License. Onemory is a separate product, and is not made or supported by its makers.</p>
+    <p class="finish"><a id="end" href="/">Back to the first page</a></p>
+  </footer>
+</body>
+</html>

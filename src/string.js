@@ -1,8 +1,6 @@
 // One string: a chain of points held to a line by weak springs and to each other by its length. It is drawn on a single
 // canvas that travels with the page, and nothing runs while it lies still.
 
-const HOLD = 105        // how firmly the string wants back to its line
-const DRAG = 5.2        // how quickly it comes to rest
 const STEP = 1 / 120
 const FASTEST = 22      // steps of a point in one 120th of a second
 const SLACK = 260       // how many points on either side a hand can draw from
@@ -13,6 +11,8 @@ export class Rope {
     this.canvas = canvas
     this.g = canvas.getContext('2d')
     this.still = still
+    this.firm = 105      // how firmly the string wants back to its line
+    this.drag = 5.2      // how quickly it comes to rest
     this.max = 0
     this.count = 0
     this.head = 0
@@ -144,7 +144,7 @@ export class Rope {
 
   #move(top, bottom) {
     const { x, y, px, py, hx, hy, count, grab, live } = this
-    const damp = Math.exp(-(grab ? DRAG * 1.8 : DRAG) * STEP), dt2 = STEP * STEP
+    const damp = Math.exp(-(grab ? this.drag * 1.8 : this.drag) * STEP), dt2 = STEP * STEP
     let speed = 0, hand = null
     if (grab) {
       // Near its place the string follows the hand; further out it pulls back.
@@ -156,7 +156,7 @@ export class Rope {
       const on = (hy[j] > top && hy[j] < bottom) || (grab && Math.abs(j - grab.j) < SLACK)
       live[j] = on ? 1 : 0
       if (!on) { x[j] = px[j] = hx[j]; y[j] = py[j] = hy[j]; continue }
-      let k = HOLD
+      let k = this.firm
       if (grab) { const d = (j - grab.j) / 46; k *= 1 - 0.8 * Math.exp(-d * d) }
       let vx = (x[j] - px[j]) * damp, vy = (y[j] - py[j]) * damp
       const v = Math.hypot(vx, vy)
@@ -305,7 +305,7 @@ export class Rope {
       }
       let tx = x[j - 1] - x[j + 1], ty = y[j - 1] - y[j + 1]
       const l = Math.hypot(tx, ty)
-      if (l < 0.5) continue
+      if (l < (dense > 1 ? 0.5 : line.step * 1.2)) continue   // where it folds back
       tx *= w / l; ty *= w / l
       const nx = -ty, ny = tx
       g.moveTo(x[j] - nx * 0.4 - tx * 0.3, y[j] - ny * 0.4 - ty * 0.3)

@@ -1,0 +1,78 @@
+/* Every page but the first. */
+#string { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; display: none; }
+.strung #string { display: block; }
+.near, .near * { cursor: grab; }
+.held, .held * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+main section, .band { position: relative; overflow: hidden; padding-inline: var(--m); }
+
+.band { padding-block: clamp(130px, 17vw, 260px) clamp(60px, 6vw, 96px); }
+.band h1 { font-size: clamp(3.4rem, 13.4vw, 13.5rem); letter-spacing: -0.055em; line-height: 0.86; }
+.reading { background: var(--white); position: relative; padding: clamp(60px, 7vw, 110px) var(--m) clamp(120px, 12vw, 200px) calc(var(--m) + clamp(60px, 15vw, 250px)); }
+.reading > * { max-width: 44rem; }
+.reading h2 { font-size: clamp(2.1rem, 4.2vw, 3.9rem); margin-top: clamp(80px, 9vw, 140px); scroll-margin-top: 40px; }
+.reading h2 + * { margin-top: 24px; }
+.reading h3 { font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; margin-top: 36px; }
+.reading h3 + * { margin-top: 8px; }
+.reading p + p, .reading p + ul, .reading ul + p, .reading ol + p, .reading p + ol, .reading pre + p, .reading p + pre, .reading dl + p, .reading p + dl { margin-top: 1em; }
+.reading .first { font-size: clamp(1.375rem, 2.2vw, 2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.28; }
+.reading a { color: var(--cobalt); }
+.reading ul { list-style: disc; padding-left: 1.2em; }
+.reading ol { padding-left: 1.3em; }
+.reading li + li { margin-top: 0.45em; }
+.reading li::marker { color: var(--cobalt); font-weight: 700; }
+.jump { list-style: none !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 30px; font-weight: 600; }
+.jump li + li { margin: 0; }
+
+dl { margin: 0; }
+dt { font-weight: 700; margin-top: 18px; }
+dd { margin: 2px 0 0; }
+.says dt { font-weight: 500; }
+.says dd { font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.25; }
+code, pre { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.78em; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 18px 20px; background: var(--pale); border-radius: 10px; white-space: pre-wrap; line-height: 1.6; font-size: 0.875rem; }
+
+/* Download */
+.offer { min-height: min(100svh, 960px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px clamp(50px, 7vh, 90px); }
+.offer h1 { font-size: clamp(3.4rem, 10vw, 10.5rem); letter-spacing: -0.055em; line-height: 0.88; }
+.offer .say { margin-top: 28px; max-width: 25em; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.42; }
+.offer .go { margin-top: 30px; }
+.offer .button { font-size: 1.375rem; }
+.offer #version { margin-top: 18px; min-height: 1.5em; }
+.hang { position: absolute; top: 0; right: 30vw; width: 2px; height: clamp(230px, 47vh, 470px); }
+.hang img { position: absolute; left: -100px; bottom: -180px; z-index: 4; width: 200px; height: 200px; transform-origin: 50% 12%; cursor: grab; touch-action: none; -webkit-user-drag: none; }
+.hang img.hung { left: 0; bottom: auto; top: 0; }
+
+.steps { background: var(--white); padding-block: clamp(90px, 10vw, 170px); }
+.steps h2, .others h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
+.steps ol { list-style: none; margin-top: clamp(50px, 6vw, 90px); counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: clamp(64px, 17vw, 270px) 1fr; padding-block: 26px; border-top: 3px solid var(--ink); align-items: baseline; }
+.steps li::before { content: counter(step); font-weight: 800; font-size: clamp(3rem, 7vw, 6.5rem); line-height: 0.8; letter-spacing: -0.05em; color: var(--cobalt); }
+.steps li strong { display: block; font-weight: 800; font-size: clamp(1.5rem, 2.9vw, 2.75rem); letter-spacing: -0.035em; line-height: 1.08; }
+.steps li p { margin-top: 12px; max-width: 34em; }
+.others { padding-block: clamp(90px, 10vw, 170px); }
+.others .two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px 6vw; margin-top: clamp(40px, 5vw, 80px); }
+.others h3 { font-weight: 700; font-size: 1.625rem; letter-spacing: -0.025em; line-height: 1.15; }
+.others h3 + * { margin-top: 12px; }
+.others pre { background: var(--white); color: var(--ink); margin-block: 14px; }
+
+/* Nothing here */
+.lost { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(50px, 9vh, 110px); }
+.lost h1 { font-size: clamp(3.4rem, 11.5vw, 12rem); letter-spacing: -0.055em; line-height: 0.88; }
+.lost p { margin-top: 28px; }
+.lost .hang { height: clamp(200px, 42vh, 400px); }
+
+@media (max-width: 760px) {
+  .top { padding-inline: 20px; }
+  .reading { padding-left: 62px; padding-right: 24px; }
+  .band { padding-top: 150px; }
+  .band h1 { font-size: 21vw; }
+  .offer { min-height: 100svh; }
+  .offer h1 { font-size: 16.5vw; }
+  .lost h1 { font-size: 16vw; }
+  .hang { left: 98px; right: auto; height: 25vh; }
+  .lost .hang { height: 34vh; }
+  .hang img { width: 128px; height: 128px; left: -64px; bottom: -112px; }
+  .steps li { grid-template-columns: 62px 1fr; }
+  .others .two { display: block; }
+  .others .two > * + * { margin-top: 44px; }
+}

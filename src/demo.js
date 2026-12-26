@@ -1,14 +1,9 @@
 // The part to play with: a knot is tied for what you tell one tool, and tugged when you ask another.
 import { match } from './matcher.js'
+import { EXAMPLES } from './examples.js'
 
 const $ = (s) => document.querySelector(s)
 const wait = (ms) => new Promise((done) => setTimeout(done, ms))
-
-const EXAMPLES = [
-  { id: 'dates', text: 'Write dates as 26 Dec 2026.', from: 'Cursor' },
-  { id: 'bills', text: 'Priya signs every invoice above 500 euros.', from: 'Claude' },
-  { id: 'store', text: 'Orders are stored in Postgres, not MySQL.', from: 'Codex' }
-]
 
 export function demo({ rope, state, still, line }) {
   const save = $('#save'), ask = $('#ask'), yours = $('#yours'), answer = $('#answer')

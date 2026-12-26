@@ -56,6 +56,7 @@ export async function serve(port = 4190) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await serve(4190)
-  console.log('http://127.0.0.1:4190')
+  const port = Number(process.env.PORT) || 4190
+  await serve(port)
+  console.log(`http://127.0.0.1:${port}`)
 }

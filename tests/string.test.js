@@ -1,0 +1,46 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { Line, fromSvg } from '../src/path.js'
+import { read } from '../src/releases.js'
+import { wide } from '../tools/word.mjs'
+
+const scene = [{ name: 'all', top: 0, bottom: 1000, slow: 0.2 }]
+
+test('the line is cut into even steps and has no jumps', () => {
+  const l = new Line(8).to(...fromSvg(wide(), 7)).mark('all').build(scene)
+  for (let i = 1; i < l.n; i++) {
+    const d = Math.hypot(l.X[i] - l.X[i - 1], l.Y[i] - l.Y[i - 1])
+    assert.ok(d <= 8.2, `step ${i} is ${d}`)
+  }
+  assert.ok(l.n > 400)
+  assert.ok(l.over.length >= 1, 'the e crosses itself')
+})
+
+test('a knot can be tied and untied without moving the string around it', () => {
+  const l = new Line(8).to([0, 100], [100, 100]).knot('k', 300, 100, 0, 100, 28, 0).to([500, 100], [700, 100]).mark('all').build(scene)
+  const k = l.knots[0], ends = () => [l.X[k.a], l.Y[k.a], l.X[k.b], l.Y[k.b]].map((v) => Math.round(v))
+  assert.deepEqual(ends(), [200, 100, 400, 100])
+  const flat = Array.from(l.Y.slice(k.a, k.b))
+  assert.ok(flat.every((y) => Math.abs(y - 100) < 1.5))
+  l.tie(k, 1)
+  assert.deepEqual(ends(), [200, 100, 400, 100])
+  assert.ok(Math.max(...l.Y.slice(k.a, k.b)) - Math.min(...l.Y.slice(k.a, k.b)) > 40)
+  l.tie(k, 0)
+  assert.deepEqual(Array.from(l.Y.slice(k.a, k.b)), flat)
+})
+
+test('the end of the string never goes back while the reader goes on', () => {
+  const l = new Line(8).to([0, 0], [600, 200], [20, 300], [400, 100], [300, 900]).mark('all').build(scene)
+  let last = -1
+  for (let t = -50; t < 1100; t += 7) { const i = l.find(t); assert.ok(i >= last && i >= 0 && i <= l.n - 1); last = i }
+  assert.equal(l.find(2000), l.n - 1)
+})
+
+test('what GitHub says about the newest version', () => {
+  const out = { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Onemory.dmg', size: 84_600_000 }] }
+  assert.deepEqual(read(200, out), { state: 'out', version: '0.1.0', date: '2 January 2027', size: '85 MB' })
+  assert.equal(read(404).state, 'none')
+  assert.equal(read(200, { ...out, assets: [] }).state, 'none')
+  assert.equal(read(403).state, 'unknown')
+  assert.equal(read(200, { ...out, tag_name: '<img>' }).state, 'unknown')
+})

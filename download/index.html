@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Download Onemory for Mac</title>
+  <meta name="description" content="Onemory for Macs with Apple silicon: the newest version, how to open it the first time, and how to check the file.">
+  <link rel="canonical" href="https://onemory.pages.dev/download/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onemory">
+  <meta property="og:title" content="Download Onemory for Mac">
+  <meta property="og:description" content="Onemory for Macs with Apple silicon: the newest version, how to open it the first time, and how to check the file.">
+  <meta property="og:url" content="https://onemory.pages.dev/download/">
+  <meta property="og:image" content="https://onemory.pages.dev/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The word onemory written with one cobalt string on marigold.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFC21A">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/page.css">
+  <script src="/src/boot.js"></script>
+  <script type="module" src="/src/page.js"></script>
+</head>
+<body class="download">
+  <a class="skip" href="#main">Skip to the words</a>
+  <canvas id="string" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="mark" href="/" aria-label="Onemory, first page"><img src="/assets/mark.svg" width="40" height="40" alt=""></a>
+    <nav aria-label="Pages">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/download/" aria-current="page">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="offer" data-scene="offer" data-ground="marigold">
+      <div class="hang" aria-hidden="true"><img src="/assets/app.svg" width="200" height="200" alt=""></div>
+      <h1>Onemory<br>for Mac</h1>
+      <p class="say">For Macs with Apple silicon, M1 or newer, with macOS 13.5 or later. Not yet for Windows, Linux and Macs with an Intel processor.</p>
+      <p class="go"><a class="button" id="dmg" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory.dmg">Download Onemory.dmg</a> <a class="plain" id="notes" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest">What is in this version</a></p>
+      <p id="version" role="status"></p>
+    </section>
+
+    <section class="steps" data-scene="steps" data-ground="white" aria-labelledby="steps-h">
+      <h2 id="steps-h">The first time you open it</h2>
+      <ol>
+        <li><div><strong>Drag Onemory onto Applications.</strong><p>Open the file you downloaded, drag, and then open Onemory from Applications, not from the file.</p></div></li>
+        <li><div><strong>macOS stops it. Close that message.</strong><p>Apple has not checked the app, because a check needs a developer account that costs money every year. macOS tells you so once for every version.</p></div></li>
+        <li><div><strong>Open System Settings, Privacy &amp; Security.</strong><p>Scroll down to Onemory and click <b>Open Anyway</b>.</p></div></li>
+        <li><div><strong>Click Start my memory.</strong><p>There is no account to make and no password to choose. Then <a href="/guide/#connect">connect your tools</a>.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="others" data-scene="others" data-ground="cobalt" aria-labelledby="others-h">
+      <h2 id="others-h">Look before you open</h2>
+      <div class="two">
+        <div>
+          <h3>Check the file</h3>
+          <p>Each release lists the SHA-256 of its files in <code>SHA256SUMS</code>. With that file beside your download, run this in Terminal:</p>
+          <pre><code>shasum -a 256 --ignore-missing -c SHA256SUMS</code></pre>
+          <p>It should say <code>Onemory.dmg: OK</code>. That shows the file is the one on the release page. It does not replace a check by Apple.</p>
+        </div>
+        <div>
+          <h3>Newer versions</h3>
+          <p>“Check for updates” in the Onemory menu asks GitHub for the newest version, only when you click it, and opens the page to download it. Nothing updates by itself.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-scene="foot" data-ground="ink">
+    <nav aria-label="All pages">
+      <a href="/download/">Download</a>
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="https://github.com/me-sayanghosh/onemory-releases">Releases on GitHub</a>
+    </nav>
+    <p class="credit">Built from <a href="https://github.com/rahilp/second-brain-cloudflare">Second Brain by Rahil Pirani</a>, under the MIT License. Onemory is a separate product, and is not made or supported by its makers.</p>
+    <p class="finish"><a id="end" href="/">Back to the first page</a></p>
+  </footer>
+</body>
+</html>

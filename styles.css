@@ -51,6 +51,9 @@ a:hover { text-decoration-thickness: 0.16em; }
 .button.sun:focus-visible { outline-color: var(--white); }
 .plain { font-weight: 700; padding: 0.8em 0; display: inline-block; }
 
+/* What hangs in a row: a button and a quieter link. */
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 24px; }
+
 .foot { position: relative; padding: clamp(90px, 13vw, 190px) var(--m) clamp(90px, 9vw, 130px); }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 3vw, 44px); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -0.02em; }
 .foot nav a { text-decoration: none; padding: 6px 0; }

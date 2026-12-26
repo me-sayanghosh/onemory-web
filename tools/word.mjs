@@ -1,4 +1,5 @@
-// Writes the word "onemory" as one line that never lifts, and puts it into index.html, once on one line for wide
+// Writes the word "onemory" as one line that never lifts, and puts it into index.html and the
+// share picture, once on one line for wide
 // windows and once on two lines for phones. Letters stand on y = 0 and are 130 high. Change a letter here, then run
 // `npm run word`.
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -116,9 +117,11 @@ export function narrow() {
 }
 
 if (import.meta.url === `file://${encodeURI(process.argv[1] ?? '')}`) {
-  const file = new URL('../index.html', import.meta.url)
-  const html = readFileSync(file, 'utf8')
-    .replace(/(<path id="word-wide" d=")[^"]*/, `$1${wide()}`)
-    .replace(/(<path id="word-narrow" d=")[^"]*/, `$1${narrow()}`)
-  writeFileSync(file, html)
+  for (const name of ['../index.html', './share.html']) {
+    const file = new URL(name, import.meta.url)
+    const html = readFileSync(file, 'utf8')
+      .replace(/(<path id="word-wide" d=")[^"]*/, `$1${wide()}`)
+      .replace(/(<path id="word-narrow" d=")[^"]*/, `$1${narrow()}`)
+    writeFileSync(file, html)
+  }
 }

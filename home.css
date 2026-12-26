@@ -19,7 +19,6 @@ h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 .js.moves .word, .strung .word { visibility: hidden; }
 .lead { max-width: min(46%, 46rem); }
 .say { font-weight: 800; font-size: clamp(1.75rem, 3.35vw, 3.5rem); letter-spacing: -0.035em; line-height: 1.06; }
-.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 24px; }
 .hint { position: absolute; right: var(--m); bottom: clamp(30px, 5.5vh, 64px); font-weight: 600; padding: 1em 0; }
 
 /* The tools */

@@ -1,0 +1,4 @@
+body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+#string { position: absolute; left: 0; top: 0; }
+.word { position: absolute; left: 52px; top: 62px; width: 1096px; height: auto; visibility: hidden; }
+p { position: absolute; left: 60px; bottom: 54px; width: 13.6em; font-weight: 800; font-size: 45px; letter-spacing: -0.035em; line-height: 1.06; }
