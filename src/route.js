@@ -1,0 +1,219 @@
+// Where the string goes on the first page: one scene after another, measured from the words themselves, so that it
+// still fits after a resize, a longer word or another font size.
+import { Line, fromSvg } from './path.js'
+
+export const COLOURS = {
+  marigold: { string: '#1B34D6', twist: '#1126A6' },
+  white: { string: '#1B34D6', twist: '#1126A6' },
+  cobalt: { string: '#FFC21A', twist: '#D99700' },
+  ink: { string: '#FFC21A', twist: '#D99700' }
+}
+
+const $ = (s) => document.querySelector(s)
+
+export function box(el) {
+  const b = el.getBoundingClientRect(), y = window.scrollY
+  return { l: b.left, r: b.right, t: b.top + y, b: b.bottom + y, w: b.width, h: b.height, x: b.left + b.width / 2, y: b.top + y + b.height / 2 }
+}
+
+/** The place of one letter: its box, its baseline and its font, to draw the same letter on the canvas. */
+function letter(el, i) {
+  const range = document.createRange()
+  range.setStart(el.firstChild, i); range.setEnd(el.firstChild, i + 1)
+  const b = range.getBoundingClientRect(), css = getComputedStyle(el)
+  const g = (letter.g ??= document.createElement('canvas').getContext('2d'))
+  const font = `${css.fontWeight} ${css.fontSize} Onest`
+  g.font = font
+  const text = el.textContent[i], m = g.measureText(text), size = parseFloat(css.fontSize)
+  // The box of a letter is as high as the font says; its baseline is that far below the top.
+  const high = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent
+  const base = b.top + window.scrollY + (b.height - high) / 2 + m.fontBoundingBoxAscent
+  return { text, font, size, x: b.left, y: base, w: m.width }
+}
+
+export function route(state) {
+  const vw = document.documentElement.clientWidth
+  const narrow = vw <= 760
+  const S = Math.max(10, Math.min(19, vw * 0.0125))
+  const line = new Line(narrow ? 6 : 8)
+  const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
+    const b = box(el)
+    return { name: el.dataset.scene, top: Math.round(b.t), bottom: Math.round(b.b), slow: 0.22, ...COLOURS[el.dataset.ground] }
+  })
+  const scene = Object.fromEntries(scenes.map((s) => [s.name, s]))
+  const letters = []
+  const c = { line, scene, letters, S, vw, narrow, state, edge: narrow ? 13 : Math.max(22, box($('.try h2')).l * 0.44) }
+
+  word(c)
+  tools(c); line.mark('tools')
+  tryIt(c); line.mark('try')
+  mac(c); line.mark('mac')
+  meaning(c); line.mark('meaning')
+  change(c); line.mark('change')
+  projects(c); line.mark('projects')
+  everywhere(c); line.mark('everywhere')
+  all(c); line.mark('all')
+  get(c); line.mark('get')
+  foot(c); line.mark('foot')
+  line.build(scenes)
+  return { line, scenes, letters }
+}
+
+function word({ line, narrow, scene, S }) {
+  const svg = $(narrow ? '.word.narrow' : '.word.wide')
+  const b = box(svg), [vx, vy, w] = svg.getAttribute('viewBox').split(' ').map(Number)
+  const k = b.w / w
+  const pts = fromSvg(svg.querySelector('path').getAttribute('d'), 7).map(([x, y]) => [b.l + (x - vx) * k, b.t + (y - vy) * k])
+  line.width(32 * k)
+  // The last part of the tail narrows to the string of the rest of the page.
+  const tail = narrow ? 26 : 36
+  pts.forEach((p, i) => { line.width(S + (32 * k - S) * Math.min(1, Math.max(0, (pts.length - i) / tail))).to(p) })
+  line.width(S)
+  const [x, y] = pts[pts.length - 1], h = scene.hero.bottom - y
+  if (narrow) line.to([x - 34, y + 6], [x - 50, y + 44], [x - 10, y + 90])
+  else line.to([x - 46, y + 4], [x - 92, y + 40], [x - 104, y + h * 0.42], [x - 62, y + h * 0.75], [x - 50, scene.hero.bottom])
+  line.mark('hero')
+}
+
+function tools({ line, letters, scene, vw, narrow, S }) {
+  const spans = [...document.querySelectorAll('[data-thread]')]
+  const eye = spans.map((el) => {
+    const t = letter(el, Number(el.dataset.thread))
+    // The middle of the hole in each letter.
+    const at = { d: [0.46, -0.27], o: [0.5, -0.27], P: [0.55, -0.505] }[t.text]
+    const o = { ...t, cx: t.x + t.w * at[0], cy: t.y + t.size * at[1], r: t.size * 0.3, from: line.raw.length }
+    return o
+  })
+  // The string comes over one side of the letter, goes through the hole and leaves under the other side.
+  const under = (e, x, y, w, h) => letters.push({ text: e.text, font: e.font, x: e.x, y: e.y, clip: [x, y, w, h] })
+  const [a, b, d, p] = eye, u = a.size
+  const out = scene.tools
+  if (narrow) {
+    line.to([a.cx - u * 0.5, a.cy - u * 0.75])
+  } else {
+    const w = box($('.tools .words'))
+    line.to([w.l - vw * 0.075, w.t + w.h * 0.5], [a.cx - u * 0.42, a.cy - u * 0.82])
+  }
+  line.to([a.cx - u * 0.2, a.cy - u * 0.34], [a.cx, a.cy], [a.cx + u * 0.34, a.cy + u * 0.26], [a.cx + u * 0.95, a.cy + u * 0.36])
+  under(a, a.cx, a.cy - u * 0.02, u * 0.5, u * 0.5)
+  line.to([b.cx - u * 0.34, b.cy - u * 0.52], [b.cx - u * 0.1, b.cy - u * 0.2], [b.cx, b.cy + u * 0.02], [b.cx + u * 0.06, b.cy + u * 0.34], [b.cx - u * 0.3, b.cy + u * 0.52])
+  under(b, b.cx - u * 0.3, b.cy + u * 0.04, u * 0.6, u * 0.5)
+  line.to([d.cx + u * 0.9, d.cy - u * 0.5], [d.cx + u * 0.2, d.cy - u * 0.42], [d.cx, d.cy], [d.cx + u * 0.12, d.cy + u * 0.38], [d.cx + u * 0.62, d.cy + u * 0.5])
+  under(d, d.cx - u * 0.3, d.cy + u * 0.04, u * 0.6, u * 0.5)
+  line.to([p.cx - u * 0.42, p.cy - u * 0.34], [p.cx - u * 0.02, p.cy - u * 0.02], [p.cx + u * 0.3, p.cy + u * 0.18], [p.cx + u * 0.42, p.cy + u * 0.62])
+  under(p, p.cx, p.cy - u * 0.05, u * 0.4, u * 0.36)
+}
+
+function tryIt({ line, scene, vw, narrow, S, edge, state }) {
+  const s = scene.try, tell = box($('#tell')), ask = box($('#question')), yours = $('.ends')
+  const y = tell.b + S / 2 + 12
+  const r = 74
+  // Down the left margin, then along under both questions.
+  line.to([edge + 60, s.top - 40], [edge, s.top + 60], [edge, y - r])
+    .to([edge + r * 0.29, y - r * 0.29], [edge + r, y])
+  line.to([tell.r - 4, y])
+  const mid = (tell.r + ask.l) / 2
+  line.knot('yours', mid, y, 0, Math.min(110, (ask.l - tell.r) / 2 - 14), S * 1.7, state.yours ? 1 : 0)
+  line.to([ask.l + 4, y], [ask.r - 30, y])
+  line.names.field = line.raw.length - 1
+  const items = [...document.querySelectorAll('.saved li')].map(box)
+  const low = items[0].t - S * 2.4 - 26
+  const right = vw - edge, R = Math.min(90, (low - y) / 2)
+  line.to([right - R, y], [right - R * 0.29, y + R * 0.29], [right, y + R], [right, low - R], [right - R * 0.29, low - R * 0.29], [right - R, low])
+  const names = [...document.querySelectorAll('.saved li')].map((li) => li.dataset.id)
+  for (let i = items.length - 1; i >= 0; i--) line.knot(names[i], items[i].x, low, 0.5, 96, S * 1.7, 1)
+  line.to([edge + R, low], [edge + R * 0.29, low + R * 0.29], [edge, low + R], [edge, s.bottom - 40])
+}
+
+function mac({ line, scene, vw, edge, S }) {
+  const b = box($('.screen')), s = scene.mac
+  const r = 26, foot = b.b + S * 2.6, out = Math.min(76, b.l - edge - 20)
+  line.to([edge, s.top + 90], [edge, b.b - 90], [edge + 26, b.b - 26], [edge + 90, b.b])
+  line.to([b.l - r * 1.4, b.b], [b.l - r * 0.3, b.b - r * 0.3], [b.l, b.b - r * 1.4])
+  line.to([b.l, b.t + r]).arc(b.l + r, b.t + r, r, r, 0.5, 0.75).arc(b.r - r, b.t + r, r, r, 0.75, 1)
+  line.to([b.r, b.b - r * 1.4], [b.r + r * 0.3, b.b - r * 0.3], [b.r + r * 1.4, b.b])
+  line.to([b.r + out - 20, b.b]).arc(b.r + out - 20, (b.b + foot) / 2, (foot - b.b) / 2, (foot - b.b) / 2, 0.75, 1.25)
+  line.to([b.l - out + 20, foot]).arc(b.l - out + 20, (b.b + foot) / 2, (foot - b.b) / 2, (foot - b.b) / 2, 0.25, 0.75)
+  line.to([b.l + 40, b.b], [b.r - 40, b.b], [b.r + out, b.b], [vw - edge - 60, b.b + 18], [vw - edge, b.b + 90], [vw - edge, s.bottom - 30])
+}
+
+function meaning({ line, scene, vw, edge, S }) {
+  const a = box($('#u1')), b = box($('#u2'))
+  const ya = a.b + S * 0.35, yb = b.b + S * 0.35
+  const R = 60
+  line.to([vw - edge, ya - R], [vw - edge - R * 0.29, ya - R * 0.29], [vw - edge - R, ya])
+  line.to([a.r, ya], [a.l, ya])
+  const left = Math.min(a.l - 60, b.l - 40)
+  line.to([a.l - 80, ya + 8], [(a.l + edge) / 2, ya + (yb - ya) * 0.28], [edge + 20, ya + (yb - ya) * 0.62], [edge + 6, yb - 34], [Math.max(edge + 40, b.l - 60), yb])
+  line.to([b.l, yb], [b.r, yb])
+  line.to([b.r + 90, yb + 10], [vw - edge - 110, yb + 60], [vw - edge, yb + 170])
+}
+
+function change({ line, scene, vw, edge, S, state }) {
+  const one = box($('#v1')), two = box($('#v2'))
+  // The string crosses out what is no longer so and runs under what is.
+  const cross = (b) => b.y + b.h * 0.06, under = (b) => b.b + S * 0.1
+  const y1 = state.undone ? under(one) : cross(one)
+  const y2 = state.undone ? cross(two) : under(two)
+  const R = Math.min(70, (y1 - scene.change.top) / 2)
+  line.to([vw - edge, y1 - R], [vw - edge - R * 0.29, y1 - R * 0.29], [vw - edge - R, y1])
+  line.to([one.r + 18, y1], [one.x, y1], [one.l - 10, y1])
+  const mid = (y1 + y2) / 2, x = one.l - 10
+  line.to([Math.min(x - 24, edge + 40), y1 + 14], [edge, mid], [Math.min(x - 24, edge + 40), y2 - 14])
+  line.to([two.l - 10, y2], [two.x, y2], [two.r + 18, y2])
+  line.to([two.r + 90, y2 + 12], [Math.min(vw - edge - 60, two.r + 210), y2 + 90], [vw - edge, y2 + 230], [vw - edge, scene.change.bottom - 30])
+}
+
+function projects({ line, scene, vw, edge }) {
+  const items = [...document.querySelectorAll('.lassos li')].map(box)
+  line.to([vw - edge, scene.projects.top + 90])
+  for (let i = 2; i >= 0; i--) {
+    const b = items[i], rx = Math.min(b.w * 0.5, b.h * 1.05), ry = b.h * 0.47
+    // In at the top right, once around against the clock, and out at the top left over its own start.
+    line.arc(b.x, b.y, rx, ry, -0.14, -1.3, 0.012 * (i - 1))
+    if (i) {
+      const n = items[i - 1]
+      line.to([(b.l + n.r) / 2 - 14, (b.t + n.t) / 2 + b.h * 0.1])
+    }
+  }
+  const b = items[0]
+  line.to([edge + 24, b.t + b.h * 0.24], [edge, b.y + 40], [edge, scene.projects.bottom - 40])
+}
+
+function everywhere({ line, scene, vw, edge, S }) {
+  const p = box($('.phone')), s = scene.everywhere, r = 44
+  const w = box($('.everywhere .words'))
+  const low = Math.max(w.b, p.b) + 64
+  line.to([edge, low - 110], [edge + 34, low - 28], [edge + 130, low], [p.l - 90, low], [p.l - 20, low - 22], [p.l, low - 100])
+  line.to([p.l, p.t + r]).arc(p.l + r, p.t + r, r, r, 0.5, 0.75).arc(p.r - r, p.t + r, r, r, 0.75, 1)
+  line.arc(p.r - r, p.b - r, r, r, 0, 0.25).arc(p.l + r, p.b - r, r, r, 0.25, 0.44)
+  line.to([p.l - 40, p.b - r - 70], [p.l - 90, p.b - 60], [p.l - 60, low + 40], [p.l - 160, s.bottom - 10])
+}
+
+function all({ line, scene, S }) {
+  const b = box($('.coil')), R = b.w / 2 - S, gap = S * 1.72, turns = Math.min(7, Math.floor((R - S * 2.4) / gap))
+  const from = -0.19
+  for (let i = 0; i <= turns * 26; i++) {
+    const t = i / 26, a = (from + t) * Math.PI * 2, rr = R - gap * t
+    line.to([b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr])
+  }
+  // Out from the middle, over all its turns.
+  const a = (from + turns) * Math.PI * 2, rr = R - gap * turns
+  line.to([b.x + Math.cos(a + 0.9) * rr * 0.7, b.y + Math.sin(a + 0.9) * rr * 0.7], [b.x + R * 0.36, b.y + R * 0.52], [b.x + R * 0.56, b.y + R * 1.1])
+}
+
+function get({ line, scene, vw, edge }) {
+  const b = box($('.loop')), k = b.w / 256, P = (x, y) => [b.l + x * k, b.t + y * k]
+  // The mark: once around a finger.
+  const S = line.w
+  line.to([b.l - 60, b.t - 50])
+  line.width(S * 1.15).to(P(60, 6)).width(S * 1.6)
+  for (const p of fromSvg('M80 32C96 64 116 82 142 92C186 108 207 138 204 168C199 204 164 226 128 226C86 226 52 194 52 156C52 120 80 98 114 90C142 80 164 62 178 30', 12)) line.to(P(...p))
+  line.width(S * 1.3).to(P(200, -6)).width(S).to(P(240, 0), [Math.min(vw - edge, b.r + 30), b.t + b.h * 0.3], [vw - edge, b.b], [vw - edge, scene.get.bottom - 20])
+}
+
+function foot({ line, scene, vw, edge, S }) {
+  const s = scene.foot, e = box($('#end')), n = box($('.foot nav'))
+  const y = e.b + 14
+  line.to([vw - edge - 10, s.top + 50], [vw - edge - 60, y - 60], [vw - edge - 150, y], [e.r + 160, y], [e.r, y], [e.l, y])
+}

@@ -1,0 +1,11 @@
+{
+  "name": "onemory-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "word": "node tools/word.mjs",
+    "deploy": "sh tools/deploy.sh"
+  }
+}
