@@ -244,7 +244,10 @@ function everywhere({ line, scene, vw, edge, S, narrow }) {
   line.to([edge, low - 110], [edge + 34, low - 28], [edge + 130, low], [p.l - 90, low], [p.l - 20, low - 22], [p.l, low - 100])
   line.to([p.l, p.t + r]).arc(p.l + r, p.t + r, r, r, 0.5, 0.75).arc(p.r - r, p.t + r, r, r, 0.75, 1)
   line.arc(p.r - r, p.b - r, r, r, 0, 0.25).arc(p.l + r, p.b - r, r, r, 0.25, 0.44)
-  line.to([p.l - 40, p.b - r - 70], [p.l - 90, p.b - 60], [p.l - 84, low + 46], [p.l - 150, s.bottom - 6])
+  line.to([p.l - 40, p.b - r - 70], [p.l - 90, p.b - 60], [p.l - 84, low + 46])
+  // No more to the side than down, or it would look like a stair.
+  const drop = s.bottom - 6 - (low + 46)
+  if (drop > 30) line.to([p.l - 84 - Math.min(66, drop), s.bottom - 6])
 }
 
 function all({ line, scene, S, narrow, vw, edge }) {
