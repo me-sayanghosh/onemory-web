@@ -13,7 +13,7 @@ h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 .words p + p { margin-top: 1em; }
 
 /* The word */
-.hero { height: 100svh; min-height: 600px; max-height: 1300px; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(84px, 13vh, 170px); padding-bottom: clamp(30px, 5.5vh, 64px); }
+.hero { min-height: min(100svh, 1300px); display: flex; gap: 34px; flex-direction: column; justify-content: space-between; padding-top: clamp(84px, 13vh, 170px); padding-bottom: clamp(30px, 5.5vh, 64px); }
 .word { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--cobalt); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; }
 .word.narrow { display: none; }
 .js.moves .word, .strung .word { visibility: hidden; }
@@ -51,6 +51,8 @@ h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 .saved q { quotes: none; display: block; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.015em; }
 .fine { max-width: 62ch; margin: clamp(56px, 6vw, 90px) 0 0 auto; font-size: 1.0625rem; }
 .js .saved li.found q { color: var(--marigold); }
+
+html:not(.js) .ends, html:not(.js) .intro, html:not(.js) .fine { display: none; }
 
 /* Your Mac */
 .mac { padding-block: clamp(130px, 13vw, 210px) clamp(110px, 11vw, 180px); }
@@ -109,7 +111,7 @@ html:not(.js) #undo { display: none; }
   .top { padding-inline: 20px; }
   .word.wide { display: none; }
   .word.narrow { display: block; }
-  .hero { padding-inline: 20px; padding-top: 92px; padding-bottom: 26px; min-height: 590px; }
+  .hero { padding-inline: 20px; padding-top: 92px; padding-bottom: 26px; gap: 116px; }
   .lead { max-width: none; }
   .say { font-size: clamp(1.75rem, 8vw, 2.6rem); }
   .go { margin-top: 18px; gap: 4px 24px; }
@@ -130,7 +132,7 @@ html:not(.js) #undo { display: none; }
   .yours { height: 2.6em; padding: 0; margin: 132px 0 62px; }
   .answer { min-height: 11em; }
   .saved { display: block; margin-top: 120px; }
-  .saved li { text-align: left; padding: 0 0 0 86px; min-height: 118px; }
+  .saved li { text-align: left; padding: 0 0 16px 86px; min-height: 118px; }
   .fine { margin-top: 26px; }
 
   .mac { padding-block: 110px 100px; }

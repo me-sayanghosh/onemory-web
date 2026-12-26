@@ -13,9 +13,7 @@ undo.addEventListener('click', () => {
   state.undone = !state.undone
   undo.textContent = state.undone ? 'Put it back' : 'Undo'
   now.textContent = state.undone ? 'Friday again.' : 'Tuesday it is.'
-  for (const [id, off] of [['v1', !state.undone], ['v2', state.undone]]) {
-    const el = document.getElementById(id)
-    el.parentElement.setAttribute('aria-label', `${el.textContent} ${off ? 'Crossed out.' : 'This is what counts.'}`)
-  }
+  document.getElementById('w1').textContent = state.undone ? 'Now: ' : 'Before: '
+  document.getElementById('w2').textContent = state.undone ? 'Taken back: ' : 'Now: '
   changed()
 })

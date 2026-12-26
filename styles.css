@@ -15,6 +15,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
 body { margin: 0; font: 500 1.1875rem/1.5 Onest, system-ui, sans-serif; color: var(--ink); background: var(--marigold); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul { list-style: none; }
@@ -58,5 +59,5 @@ a:hover { text-decoration-thickness: 0.16em; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 3vw, 44px); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -0.02em; }
 .foot nav a { text-decoration: none; padding: 6px 0; }
 .foot nav a:hover { text-decoration: underline; }
-.foot .credit { max-width: 56ch; margin-top: 30px; }
+.foot .credit { max-width: min(56ch, 84%); margin-top: 30px; }
 .foot .finish { margin-top: clamp(70px, 8vw, 110px); font-weight: 700; }

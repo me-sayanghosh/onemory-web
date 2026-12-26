@@ -207,7 +207,7 @@ export class Rope {
     this.draw()
     this.frames.push(performance.now() - begun)
     if (this.frames.length > 600) this.frames.shift()
-    this.calm = speed < 0.012 ? this.calm + 1 : 0
+    this.calm = speed < 0.02 ? this.calm + 1 : 0
     if (this.calm > 8 && now > this.busy && !this.pulses.length && !this.grab) { this.awake = false; return }
     requestAnimationFrame(this.frame)
   }

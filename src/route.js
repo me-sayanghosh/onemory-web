@@ -9,6 +9,9 @@ export const COLOURS = {
   ink: { string: '#FFC21A', twist: '#D99700' }
 }
 
+// How much of the scrolling goes into what lies level. Little of it where the reader is waiting for a line to be drawn.
+const SLOW = { try: 0.1, change: 0.05 }
+
 const $ = (s) => document.querySelector(s)
 
 export function box(el) {
@@ -38,7 +41,7 @@ export function route(state) {
   const line = new Line(narrow ? 6 : 8)
   const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
     const b = box(el)
-    return { name: el.dataset.scene, top: Math.round(b.t), bottom: Math.round(b.b), slow: 0.22, ...COLOURS[el.dataset.ground] }
+    return { name: el.dataset.scene, top: Math.round(b.t), bottom: Math.round(b.b), slow: SLOW[el.dataset.scene] ?? 0.22, ...COLOURS[el.dataset.ground] }
   })
   const scene = Object.fromEntries(scenes.map((s) => [s.name, s]))
   const letters = []
@@ -109,6 +112,9 @@ function tools({ line, letters, scene, vw, narrow, S, edge }) {
   if (narrow) {
     const y = scene.tools.bottom - 74
     line.to([vw - edge, p.cy + u * 1.7], [vw - edge, y - 40], [vw - edge - 40, y], [edge + 70, y + 24])
+  } else {
+    const w = box($('.after'))
+    line.to([w.r + 70, w.b + 6], [w.x, w.b + 62])
   }
 }
 
@@ -171,9 +177,11 @@ function meaning({ line, scene, vw, edge, S, narrow }) {
   const ya = a.b + S * 0.35, yb = b.b + S * 0.35
   const R = narrow ? 26 : 60
   line.to([vw - edge, ya - R], [vw - edge - R * 0.29, ya - R * 0.29], [vw - edge - R, ya])
-  line.to([a.r, ya], [a.l, ya])
+  line.to([Math.min(a.r, vw - edge - R - 8), ya], [a.l, ya])
   const k = narrow ? 0.4 : 1
-  line.to([edge + 120 * k, ya + 10 * k], [edge + 34 * k, ya + 46 * k], [edge, ya + 130 * k], [edge, yb - 110 * k], [edge, yb - 70 * k], [edge + 20 * k, yb - 18 * k], [Math.min(edge + 70 * k, b.l - 8), yb])
+  const span = yb - ya, first = Math.min(edge + 120 * k, a.l - 8), next = Math.min(edge + 34 * k, first - 8)
+  line.to([first, ya + 10 * k], [next, ya + 46 * k], [edge, ya + Math.min(130 * k, span * 0.45)])
+  line.to([edge, yb - Math.min(110 * k, span * 0.4)], [edge, yb - Math.min(70 * k, span * 0.26)], [edge + 20 * k, yb - 18 * k], [Math.min(edge + 70 * k, b.l - 8), yb])
   line.to([b.l, yb], [b.r, yb])
   if (narrow) line.to([vw - edge - 60, yb + 6], [vw - edge - 10, yb + 40], [vw - edge, yb + 100])
   else line.to([b.r + 90, yb + 10], [vw - edge - 110, yb + 60], [vw - edge, yb + 170])
@@ -244,7 +252,7 @@ function all({ line, scene, S, narrow, vw, edge }) {
   // It arrives from the phone, on the right, and is laid against the clock; on a phone it comes from the left.
   const way = narrow ? 1 : -1, from = narrow ? -0.19 : -0.27
   const at = (t, r) => { const a = (from + way * t) * Math.PI * 2; return [b.x + Math.cos(a) * r, b.y + Math.sin(a) * r] }
-  if (!narrow) line.to([b.x + R * 0.98, b.y - R * 1.22], [b.x + R * 0.5, b.y - R * 1.02])
+  if (!narrow) line.to([Math.min(b.x + R * 0.98, line.raw[line.raw.length - 1][0] - 24), b.y - R * 1.22], [b.x + R * 0.5, b.y - R * 1.02])
   for (let i = 0; i <= turns * 26; i++) line.to(at(i / 26, R - gap * i / 26))
   // Out from the middle, over all its turns.
   line.to(at(turns + 0.14, (R - gap * turns) * 0.7), [b.x + R * 0.36, b.y + R * 0.52], [b.x + R * (narrow ? 0.7 : 0.56), b.y + R * 1.1])
