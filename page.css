@@ -44,8 +44,8 @@ pre code { font-size: inherit; }
 .offer .files { margin-top: 26px; font-size: 1.0625rem; }
 .offer .files a { display: inline-block; padding-block: 8px; margin-right: 10px; font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; }
 .offer .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 26px; margin-top: 12px; min-height: 1.5em; }
-.which { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; font-weight: 600; }
-.which a { padding: 10px 0; font-weight: 700; text-decoration: none; }
+.which { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; font-weight: 600; }
+.which a { min-width: 44px; padding: 10px 0; font-weight: 700; text-decoration: none; }
 .which a:hover, .which a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.14em; }
 /* It hangs clear of the links in the header. */
 .hang { position: absolute; top: 0; right: max(30vw, 340px); width: 2px; height: clamp(230px, 47vh, 470px); }
@@ -76,10 +76,13 @@ pre code { font-size: inherit; }
 .lost .hang { height: clamp(200px, 42vh, 400px); }
 
 @media (min-width: 761px) and (max-width: 1100px) { .hang { height: 28vh; } }
+/* Where there is no room beside what hangs, the words begin under it. */
+@media (min-width: 761px) and (max-width: 940px) and (min-height: 501px) { .offer { padding-top: calc(28vh + 200px); } }
 /* A phone on its side. */
 @media (min-width: 761px) and (max-height: 500px) {
   .hang, .lost .hang { height: 96px; right: 360px; }
   .hang img { width: 128px; height: 128px; left: -64px; bottom: -112px; }
+  html:not([data-system=mac], [data-system=intel], [data-system=linux]) .offer h1 { font-size: 7.2vw; }
 }
 
 @media (max-width: 760px) {

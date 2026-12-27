@@ -70,7 +70,7 @@ function look(touch) {
     if (a.el !== b.el && a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) bad.push(`${say(a.el)} lies over ${say(b.el)} at ${Math.round(a.t + y)}`)
   }
   if (touch) for (const el of document.querySelectorAll('a, button')) {
-    if (el.closest('.skip') || (el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, dd') && !el.closest('nav'))) continue
+    if (el.closest('.skip') || (el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, dd, li') && !el.closest('nav'))) continue
     const b = el.getBoundingClientRect()
     if (b.width && (b.height < 40 || b.width < 40)) bad.push(`${say(el)} is ${Math.round(b.width)} by ${Math.round(b.height)}`)
   }
@@ -108,7 +108,7 @@ for (const [size, options] of Object.entries(SIZES)) {
       await page.evaluate((to) => scrollTo({ top: to, behavior: 'instant' }), y)
       await page.waitForTimeout(150)
       await page.waitForFunction(() => !window.string.awake, null, { timeout: 3000 }).catch(() => {})
-      await page.screenshot({ path: join(out, `${name}-${title}-${size}-${String(i).padStart(2, '0')}.png`), scale: 'css' })
+      await page.screenshot({ path: join(out, `${name}-${title}-${size}-${String(i).padStart(2, '0')}.png`), scale: 'css', caret: 'initial' })   // hiding the caret would need a style that the policy refuses
     }
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
     const slept = await page.waitForFunction(() => !window.string.awake, null, { timeout: 6000 }).then(() => true, () => false)

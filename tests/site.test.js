@@ -41,7 +41,7 @@ test('links to other sites go only where they should', () => {
   }
   for (const name of FILES) assert.ok(html['download/index.html'].includes(`"https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/${name}"`), name)
   for (const [, name] of html['download/index.html'].matchAll(/\/latest\/download\/([^"]+)/g)) assert.ok(FILES.includes(name), name)
-  assert.match(text('_redirects'), /^\/download-latest https:\/\/github\.com\/me-sayanghosh\/onemory-releases\/releases\/latest\/download\/Onemory\.dmg 302$/m)
+  assert.match(text('_redirects'), /^\/download-latest \/download\/ 302$/m)
 })
 
 test('each page has its own title, description, one main heading, and the credit', () => {

@@ -13,7 +13,7 @@ anywhere and let go.
 | The word | marigold | writes "onemory" in one stroke across the window | one memory for every AI tool, on your own computer |
 | The tools | marigold | is threaded through the letters of Claude, Cursor, Codex and ChatGPT | tell one, ask another |
 | Try it | cobalt | is the line you write on; a knot is tied in it, and it is tugged when you ask | the real behaviour, in the page |
-| Your Mac | ink | draws a laptop around the words | no account, no internet |
+| Your computer | ink | draws a laptop around the words | no account, no internet |
 | Meaning | marigold | underlines a question, then the answer that shares no word with it | finds what you meant |
 | Changes | white | crosses out the old and underlines the new; Undo moves it back | nothing is lost when things change |
 | Projects | cobalt | is thrown around each project like a lasso | work kept apart |

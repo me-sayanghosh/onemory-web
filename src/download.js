@@ -55,6 +55,11 @@ for (const a of all('.which a')) {
   })
 }
 document.addEventListener('system', say)
+// The address was changed by hand to #windows, say. On the way in, src/system.js has seen to it.
+addEventListener('hashchange', () => {
+  const way = all('.way').find((el) => `#${el.id}` === location.hash)
+  if (way) { window.system.choose(way.id); way.scrollIntoView() }
+})
 say()
 got = await newest()
 offer()

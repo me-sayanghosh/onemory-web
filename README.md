@@ -28,10 +28,11 @@ string: take hold of it anywhere, pull, and let go. [`docs/storyboard.md`](docs/
 | `src/page.js` | the same on the other pages: hanging from the top, or down the margin |
 | `src/stage.js`, `src/hands.js` | what joins the string to scrolling, and to a mouse or a finger |
 | `src/demo.js`, `src/matcher.js`, `src/examples.js` | the part to play with, its small list of words that mean the same, and its examples |
-| `src/releases.js` | the newest version, asked of GitHub by the visitor's browser |
+| `src/system.js` | which computer the visitor has; `data-for` on a part of a page says for which it is meant |
+| `src/download.js`, `src/releases.js` | the download page: the choice of a system, and the newest version and its files, asked of GitHub by the visitor's browser |
 | `tools/word.mjs` | the letters of the name; after a change run `npm run word` |
 | `tools/pictures.sh` | draws `assets/share.png` and the icons again, on a Mac with Google Chrome |
-| `tools/browsers.mjs` | looks at every page in WebKit or Firefox at seven sizes, with a `playwright-core` from elsewhere |
+| `tools/browsers.mjs` | looks at every page in WebKit, Firefox or Chrome at seven sizes, with a `playwright-core` from elsewhere |
 | `tools/deploy.sh` | publishes only what a visitor needs; `--dry` writes it to `dist` instead |
 
 The string is worked out only near the window, and nothing runs while it lies still. With reduced motion the whole line is
@@ -43,9 +44,10 @@ The site is meant for Cloudflare Pages at `https://onemory.pages.dev`. Sign in o
 project once with `npx wrangler pages project create onemory --production-branch main`, commit, then `npm run deploy`.
 If it gets another address, change it in the pages, `sitemap.xml` and `robots.txt`.
 
-A new version of the app needs no change here. The download page reads it from the releases repository and expects a file
-called `Onemory.dmg` in it, and `Onemory-Intel.dmg` beside it for Intel Macs; until there is one, the page says that the first version is not out yet. `/download-latest`
-goes straight to that file.
+A new version of the app needs no change here. The download page reads it from the releases repository and expects these
+files in it: `Onemory.dmg`, `Onemory-Intel.dmg`, `Onemory-Windows.exe`, `Onemory-Linux.deb`, `Onemory-Linux.AppImage` and
+`SHA256SUMS`. It offers only those that are there; until there is one, it says that the first version is not out yet.
+`/download/#windows` opens the page for one system, also `#mac` and `#linux`, and `/download-latest` leads to the page.
 
 `_headers` allows scripts, styles, fonts and pictures from the site only, and one connection: to GitHub, for the version.
 Styles or scripts written inside a page would not run.
