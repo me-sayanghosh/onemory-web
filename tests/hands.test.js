@@ -1,5 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const css = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
 /** A finger that goes `degrees` away from upright, begun on the string. Says whether the string took it. */
 async function swipe(degrees, scrollY) {
@@ -26,4 +29,13 @@ test('a thumb that scrolls in a slant scrolls, also when it begins on the word',
   for (const degrees of [45, 90, -90]) assert.equal(await swipe(degrees, 0), true, `${degrees} degrees`)
   for (const degrees of [0, 30]) assert.equal(await swipe(degrees, 2000), false, `${degrees} degrees, further down`)
   assert.equal(await swipe(80, 2000), true)
+})
+
+test('the page can be scrolled from the icon that hangs on the string', () => {
+  assert.match(css('page.css'), /\.hang img \{[^}]*touch-action: pan-y/)
+})
+
+test('words stay clear of the camera of a phone on its side, and commands can be read', () => {
+  assert.match(css('styles.css'), /--m: max\([^;]*safe-area-inset-left[^;]*safe-area-inset-right/)
+  assert.match(css('page.css'), /pre code \{ font-size: inherit/)
 })

@@ -25,7 +25,8 @@ function hanging() {
   line.to([b.x - 14, -40], [b.x - 5, b.h * 0.2], [b.x + 5, b.h * 0.45], [b.x - 3, b.h * 0.72], [b.x, b.b - 8])
   const all = scenes()
   line.mark(all[0].name)
-  return { line: line.build([all[0]]), scenes: all, letters: [] }
+  // All of it is out from the start, also where the first part is higher than the window.
+  return { line: line.build([{ ...all[0], bottom: Math.min(all[0].bottom, window.innerHeight) }]), scenes: all, letters: [] }
 }
 
 function margin() {
@@ -39,7 +40,7 @@ function margin() {
   line.to([vw + 30, y - 90], [vw - 50, y - 14], [into, y + 4], [Math.min(h1.r, into - 24), y], [Math.max(h1.l + 60, x + 120), y])
   line.to([x + 50, y + 4], [x + 13, y + 24], [x, y + 70], [x, y + 110])
   for (const k of knots) line.knot('', x, k.t + Math.min(k.h, 60) / 2, 0.25, narrow ? 48 : 84, S * (narrow ? 1.5 : 1.7), 1)
-  const low = end.b + 14, edge = narrow ? 13 : x
+  const low = end.b + 14, edge = narrow ? 13 : end.l * 0.44   // beside the words of the footer, which begin further left
   line.to([x, last.top - 40], [edge, last.top + 60], [edge, low - 90], [edge, low - 50], [edge + 14, low - 14], [edge + 50, low], [end.r, low])
   line.mark('page')
   return { line: line.build([{ ...all[0], name: 'page', bottom: last.bottom }]), scenes: all, letters: [] }

@@ -77,7 +77,11 @@ function word({ line, narrow, scene, S, vw, edge }) {
     const right = vw - edge, gap = Math.min(70, Math.max(34, h * 0.13))
     line.to([x - 26, y + 3], [x - 40, y + gap * 0.5], [x - 14, y + gap * 0.94], [x + 40, y + gap], [right - 60, y + gap * 1.05], [right - 8, y + gap * 1.6], [right, y + gap * 2.6], [right, scene.hero.bottom - 20])
   }
-  else line.to([x - 46, y + 4], [x - 92, y + 40], [x - 104, y + h * 0.42], [x - 62, y + h * 0.75], [x - 50, scene.hero.bottom])
+  else {
+    // Browsers break the words beside it at different places, so it stays clear of all the room they have.
+    const clear = box($('.say')).r + S / 2 + 10, at = (d) => Math.max(x - d, clear)
+    line.to([x - 46, y + 4], [at(92), y + 40], [at(104), y + h * 0.42], [at(62), y + h * 0.75], [at(50), scene.hero.bottom])
+  }
   line.mark('hero')
 }
 
@@ -175,10 +179,11 @@ function mac({ line, scene, vw, edge, S, narrow }) {
 function meaning({ line, scene, vw, edge, S, narrow }) {
   const a = box($('#u1')), b = box($('#u2'))
   const ya = a.b + S * 0.35, yb = b.b + S * 0.35
-  const R = narrow ? 26 : 60
+  // Where the margin is small the turns are tighter, or the string would touch the letters beside it.
+  const R = narrow ? 26 : Math.min(60, Math.max(30, (vw - edge - box($('.q')).r) * 1.5))
   line.to([vw - edge, ya - R], [vw - edge - R * 0.29, ya - R * 0.29], [vw - edge - R, ya])
   line.to([Math.min(a.r, vw - edge - R - 8), ya], [a.l, ya])
-  const k = narrow ? 0.4 : 1
+  const k = narrow ? 0.4 : Math.min(1, (box($('.a')).l - edge - S / 2) / 22)
   const span = yb - ya, first = Math.min(edge + 120 * k, a.l - 8), next = Math.min(edge + 34 * k, first - 8)
   line.to([first, ya + 10 * k], [next, ya + 46 * k], [edge, ya + Math.min(130 * k, span * 0.45)])
   line.to([edge, yb - Math.min(110 * k, span * 0.4)], [edge, yb - Math.min(70 * k, span * 0.26)], [edge + 20 * k, yb - 18 * k], [Math.min(edge + 70 * k, b.l - 8), yb])

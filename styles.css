@@ -8,7 +8,8 @@
   --ink: #0B1030;
   --white: #FFFFFF;
   --pale: #FFF3CF;
-  --m: clamp(30px, 5.4vw, 92px);
+  /* On a phone on its side the words stay clear of the camera. */
+  --m: max(clamp(30px, 5.4vw, 92px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --string: clamp(10px, 1.25vw, 19px);
   color-scheme: light;
 }
@@ -39,6 +40,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .top .mark { display: block; margin-left: -6px; }
 .top .mark img { display: block; }
 .top nav { display: flex; gap: clamp(18px, 2.4vw, 34px); font-weight: 600; font-size: 1.0625rem; }
+@media (max-width: 350px) { .top nav { gap: 13px; } }
 .top nav a { text-decoration: none; padding: 10px 0; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.14em; }
 
