@@ -1,6 +1,7 @@
 // Taking hold of the string, with a mouse, a pen or a finger.
 
 const root = document.documentElement
+const UPRIGHT = 2   // up to 27 degrees from upright is scrolling, also on the word
 const busy = (el) => el.closest?.('a, button, textarea, input, label, summary, pre')
 
 export function hands(rope) {
@@ -30,6 +31,7 @@ export function hands(rope) {
   addEventListener('blur', let_go)
 
   // On a touch screen a finger on the word pulls it. Further down, a finger that goes up or down still scrolls the page.
+  // A thumb that scrolls goes in a slant, so only one that clearly goes sideways pulls.
   let finger = null
   addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) return
@@ -45,9 +47,9 @@ export function hands(rope) {
     if (!t) return
     if (!finger.sure) {
       const dx = Math.abs(t.clientX - finger.x), dy = Math.abs(t.clientY - finger.y)
-      if (dx + dy < 3) return
+      if (dx + dy < 6) return
       const word = window.scrollY < 60 && finger.y < rope.vh * 0.62
-      if (dy > dx * (word ? 6 : 1.2) || !e.cancelable) { rope.hold(finger.j, t.clientX, t.clientY + window.scrollY); finger = null; setTimeout(() => rope.drop(), 40); return }
+      if (dy > dx * (word ? UPRIGHT : 1.2) || !e.cancelable) { rope.hold(finger.j, t.clientX, t.clientY + window.scrollY); finger = null; setTimeout(() => rope.drop(), 40); return }
       finger.sure = true
       root.classList.add('held')
       rope.hold(finger.j, t.clientX, t.clientY + window.scrollY)
