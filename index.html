@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/home.css">
   <script src="/src/boot.js"></script>
+  <script src="/src/system.js"></script>
   <script type="module" src="/src/home.js"></script>
 </head>
 <body class="home">
@@ -49,7 +50,7 @@
       </h1>
       <div class="lead">
         <p class="say">One memory for every AI tool you use, kept on your own computer.</p>
-        <p class="go"><a class="button" href="/download/">Download for Mac</a> <a class="plain" href="#try">Try it here</a></p>
+        <p class="go"><a class="button" href="/download/">Download<span data-for="mac intel"> for Mac</span><span data-for="windows winarm"> for Windows</span><span data-for="linux"> for Linux</span></a> <a class="plain" href="#try">Try it here</a></p>
       </div>
       <p class="hint" hidden>It is a real string. Pull it.</p>
     </section>
@@ -65,7 +66,7 @@
         <li><span data-thread="1">Codex</span></li>
         <li><span data-thread="5">ChatGPT</span></li>
       </ul>
-      <p class="after">Claude, Cursor and Codex connect on your Mac, and so does any other tool that speaks MCP. ChatGPT can join when you choose to <a href="#everywhere">use it everywhere</a>.</p>
+      <p class="after">Claude, Cursor and Codex connect on your computer, and so does any other tool that speaks MCP. ChatGPT can join when you choose to <a href="#everywhere">use it everywhere</a>.</p>
     </section>
 
     <section class="try" id="try" data-scene="try" data-ground="cobalt" aria-labelledby="try-h">
@@ -96,8 +97,8 @@
 
     <section class="mac" data-scene="mac" data-ground="ink" aria-labelledby="mac-h">
       <div class="screen">
-        <h2 id="mac-h">It stays on your Mac.</h2>
-        <p>No account. No internet. Your memory is a file in your own Library folder, and Onemory answers only to programs on this computer.</p>
+        <h2 id="mac-h">It stays on your computer.</h2>
+        <p>No account. No internet. Your memory is a file in your own user folder, and Onemory answers only to programs on this computer.</p>
       </div>
       <p class="beside">The model that finds things is part of the app, so it works on a plane too.</p>
     </section>
@@ -138,7 +139,7 @@
     <section class="everywhere" id="everywhere" data-scene="everywhere" data-ground="white" aria-labelledby="everywhere-h">
       <div class="words">
         <h2 id="everywhere-h">Use it everywhere, if you want to.</h2>
-        <p>ChatGPT, claude.ai and your phone cannot reach a file on your Mac. For them you can put a second copy online, in a Cloudflare account of your own.</p>
+        <p>ChatGPT, claude.ai and your phone cannot reach a file on your computer. For them you can put a second copy online, in a Cloudflare account of your own.</p>
         <p>You do not need it for the tools on your computer. If you do it, Cloudflare holds your memories too, and its AI models read them to sort and find them.</p>
         <p><a href="/guide/#everywhere">What to know before you do</a></p>
       </div>
@@ -152,15 +153,15 @@
       <div class="coil"></div>
       <div class="words">
         <h2 id="all-h">All of it is yours.</h2>
-        <p>Save all your memories to a file whenever you like: as Markdown to read, or as JSON to bring back on another Mac.</p>
+        <p>Save all your memories to a file whenever you like: as Markdown to read, or as JSON to bring back on another computer.</p>
       </div>
     </section>
 
     <section class="get" id="download" data-scene="get" data-ground="marigold" aria-labelledby="get-h">
       <div class="words">
         <h2 id="get-h">Tie the first knot.</h2>
-        <p class="go"><a class="button" href="/download/">Download for Mac</a> <a class="plain" href="/guide/">Connect your tools</a></p>
-        <p>For Macs with Apple silicon or an Intel processor. Not yet for Windows and Linux.</p>
+        <p class="go"><a class="button" href="/download/">Download<span data-for="mac intel"> for Mac</span><span data-for="windows winarm"> for Windows</span><span data-for="linux"> for Linux</span></a> <a class="plain" href="/guide/">Connect your tools</a></p>
+        <p>For macOS 13.5 or later, 64-bit Windows 10 or 11, and Ubuntu or Debian Linux.</p>
       </div>
       <div class="loop"></div>
     </section>

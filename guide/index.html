@@ -43,7 +43,7 @@
   <main id="main">
     <div class="band" data-scene="band" data-ground="marigold"><h1><span>Guide</span></h1></div>
     <article class="reading" data-scene="reading" data-ground="white">
-      <p class="first"><a href="/download/">Install Onemory</a>, open it and click Start my memory. That makes an empty file on your Mac. From then on Onemory lives in the menu bar. Your tools need it there, so closing its window does not stop it.</p>
+      <p class="first"><a href="/download/">Install Onemory</a>, open it and click Start my memory. That makes an empty file on your computer. From then on Onemory stays in the menu bar of a Mac, beside the clock on Windows, or in the tray on Linux. Your tools need it there, so closing its window does not stop it.</p>
       <ul class="jump">
         <li><a href="#connect">Connect</a></li>
         <li><a href="#say">What to say</a></li>
@@ -55,9 +55,11 @@
 
       <h2 id="connect" data-knot>Connect your tools</h2>
       <p>Choose <b>Connect your tools…</b> in the Onemory menu and click <b>Connect</b> beside a tool. Onemory adds one entry to that tool’s settings, keeps a copy of the file as it was, and leaves your other entries alone. If the tool was open, quit it and open it again.</p>
+      <p>These are the files it changes. <code>~</code> is your own user folder, on Windows <code>C:\Users\</code> and your name.</p>
       <dl>
         <dt>Claude Code</dt><dd><code>~/.claude.json</code></dd>
-        <dt>Claude Desktop</dt><dd><code>~/Library/Application Support/Claude/claude_desktop_config.json</code></dd>
+        <dt>Claude Desktop, on a Mac</dt><dd><code>~/Library/Application Support/Claude/claude_desktop_config.json</code></dd>
+        <dt>Claude Desktop, on Windows</dt><dd><code>%APPDATA%\Claude\claude_desktop_config.json</code></dd>
         <dt>Cursor</dt><dd><code>~/.cursor/mcp.json</code></dd>
         <dt>Codex</dt><dd><code>~/.codex/config.toml</code></dd>
         <dt>OpenCode</dt><dd><code>~/.config/opencode/opencode.json</code></dd>
@@ -87,17 +89,21 @@
       <p>Open a memory to see what it said before each change and put an older text back. The last 20 changes are kept. What is forgotten goes to the trash first, also when a tool did it, and is removed for good after 14 days. You can change both numbers in the settings of your memory.</p>
 
       <h2 id="where" data-knot>Where it is</h2>
-      <p>Your memory is a file on your Mac:</p>
-      <pre><code>~/Library/Application Support/Onemory/memory.db</code></pre>
-      <p>Only programs on your Mac can reach Onemory, and only with the key. The file is not encrypted by Onemory. What protects it is your account on the Mac and the permissions of the file, and FileVault if you turn it on.</p>
-      <p>To keep a copy, open the settings of your memory. <b>Back up as JSON</b> saves everything Onemory can read again, also on another Mac. <b>Export as Markdown</b> saves text for you to read. Neither holds the history or the trash.</p>
+      <p>Your memory is a file on your computer:</p>
+      <dl>
+        <dt>On a Mac</dt><dd><code>~/Library/Application Support/Onemory/memory.db</code></dd>
+        <dt>On Windows</dt><dd><code>%APPDATA%\Onemory\memory.db</code></dd>
+        <dt>On Linux</dt><dd><code>~/.local/share/onemory/memory.db</code></dd>
+      </dl>
+      <p>Only programs on your computer can reach Onemory, and only with the key. The file is not encrypted by Onemory. What protects it is your account on the computer and the permissions of the file, and the encryption of the whole disk if you turn that on: FileVault on a Mac, BitLocker on Windows, LUKS on Linux.</p>
+      <p>To keep a copy, open the settings of your memory. <b>Back up as JSON</b> saves everything Onemory can read again, also on another computer. <b>Export as Markdown</b> saves text for you to read. Neither holds the history or the trash.</p>
 
       <h2 id="everywhere" data-knot>Use it everywhere</h2>
-      <p>ChatGPT, claude.ai and phones cannot reach a file on your Mac. For them you can put a second copy online, in a Cloudflare account of your own. You do not need this for the tools on your computer.</p>
+      <p>ChatGPT, claude.ai and phones cannot reach a file on your computer. For them you can put a second copy online, in a Cloudflare account of your own. You do not need this for the tools on your computer.</p>
       <p>Choose <b>Use it everywhere</b> in the Onemory window, then <b>Set up an online copy</b>. You sign in to Cloudflare in your browser and choose a password for the copy. Before you do, know this:</p>
       <ul>
         <li>Your memories then also lie on Cloudflare’s computers, and its AI models read them to sort and find them.</li>
-        <li>The copy starts empty. <b>Copy my memories</b> sends everything on this Mac to it. The two are not kept in sync, and what is saved online does not come back to your Mac.</li>
+        <li>The copy starts empty. <b>Copy my memories</b> sends everything on this computer to it. The two are not kept in sync, and what is saved online does not come back to your computer.</li>
         <li>Anyone with the address and the password can read it. Use a long password that you use nowhere else.</li>
         <li>Cloudflare has a free plan with daily limits. What you use beyond it, on a paid plan, Cloudflare charges to you.</li>
       </ul>
@@ -106,9 +112,15 @@
       <ol>
         <li>If you want to keep your memories, back them up.</li>
         <li>In <b>Connect your tools…</b>, disconnect each one. That takes Onemory out of their settings.</li>
-        <li>In <b>Settings…</b>, turn off <b>Open at login</b>. Then quit Onemory from the menu bar.</li>
-        <li>Move Onemory from Applications to the Trash.</li>
-        <li>In Finder, choose <b>Go, Go to Folder…</b> and move <code>~/Library/Application Support/Onemory</code> to the Trash. That folder is your memory. Once the Trash is empty it is gone.</li>
+        <li>In <b>Settings…</b>, turn off <b>Open at login</b>. Then choose <b>Quit Onemory</b> in its menu.</li>
+        <li>Remove the app.
+          <ul>
+            <li>Mac: move Onemory from Applications to the Trash.</li>
+            <li>Windows: open <b>Settings, Apps, Installed apps</b>, find Onemory and choose <b>Uninstall</b>.</li>
+            <li>Linux: run <code>sudo apt remove onemory</code>, or delete the AppImage.</li>
+          </ul>
+        </li>
+        <li>Delete the <a href="#where">folder your memory is in</a>. In Finder choose <b>Go, Go to Folder…</b>; on Windows type <code>%APPDATA%</code> into the address line of File Explorer; on Linux show hidden files. Once the trash is empty, your memory is gone.</li>
       </ol>
       <p>The <a href="https://github.com/me-sayanghosh/onemory-releases/blob/main/GUIDE.md#remove-it-completely">longer guide on GitHub</a> lists the smaller folders, how to delete an online copy, and what to do when something is off.</p>
     </article>

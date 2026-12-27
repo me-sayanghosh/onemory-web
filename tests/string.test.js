@@ -48,8 +48,10 @@ test('the name is written to its last letter, also in a window lower than the wo
 
 test('what GitHub says about the newest version', () => {
   const out = { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Onemory.dmg', size: 84_600_000 }] }
-  assert.deepEqual(read(200, out), { state: 'out', version: '0.1.0', date: '2 January 2027', size: '85 MB', intel: false })
-  assert.equal(read(200, { ...out, assets: [...out.assets, { name: 'Onemory-Intel.dmg', size: 1 }] }).intel, true)
+  assert.deepEqual(read(200, out), { state: 'out', version: '0.1.0', date: '2 January 2027', files: { 'Onemory.dmg': '85 MB' } })
+  const more = read(200, { ...out, assets: [{ name: 'Onemory-Windows.exe', size: 1 }, { name: 'SHA256SUMS', size: 400 }, { name: 'other.zip', size: 9e6 }, null] })
+  assert.deepEqual([more.state, Object.keys(more.files)], ['out', ['Onemory-Windows.exe', 'SHA256SUMS']])
+  assert.equal(read(200, { ...out, assets: [{ name: 'SHA256SUMS', size: 400 }] }).state, 'none')
   assert.equal(read(404).state, 'none')
   assert.equal(read(200, { ...out, assets: [] }).state, 'none')
   assert.equal(read(403).state, 'unknown')

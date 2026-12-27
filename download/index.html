@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Download Onemory for Mac</title>
-  <meta name="description" content="Onemory for Mac: the newest version, how to open it the first time, and how to check the file.">
+  <title>Download Onemory for Mac, Windows and Linux</title>
+  <meta name="description" content="The newest version of Onemory for Mac, Windows and Linux, how to open it the first time, and how to check the file.">
   <link rel="canonical" href="https://onemory.pages.dev/download/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Onemory">
-  <meta property="og:title" content="Download Onemory for Mac">
-  <meta property="og:description" content="Onemory for Mac: the newest version, how to open it the first time, and how to check the file.">
+  <meta property="og:title" content="Download Onemory for Mac, Windows and Linux">
+  <meta property="og:description" content="The newest version of Onemory for Mac, Windows and Linux, how to open it the first time, and how to check the file.">
   <meta property="og:url" content="https://onemory.pages.dev/download/">
   <meta property="og:image" content="https://onemory.pages.dev/assets/share.png">
   <meta property="og:image:width" content="1200">
@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/page.css">
   <script src="/src/boot.js"></script>
+  <script src="/src/system.js"></script>
+  <script type="module" src="/src/download.js"></script>
   <script type="module" src="/src/page.js"></script>
 </head>
 <body class="download">
@@ -43,20 +45,67 @@
   <main id="main">
     <section class="offer" data-scene="offer" data-ground="marigold">
       <div class="hang" aria-hidden="true"><img src="/assets/app.svg" width="200" height="200" alt=""></div>
-      <h1>Onemory<br>for Mac</h1>
-      <p class="say">For macOS 13.5 or later. The button is for Macs with Apple silicon, M1 or newer. Not yet for Windows and Linux.</p>
-      <p class="go"><a class="button" id="dmg" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory.dmg">Download Onemory.dmg</a> <a class="plain" id="intel" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Intel.dmg">For Intel Macs</a> <a class="plain" id="notes" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest">What is in this version</a></p>
-      <p id="version" role="status">The download is about 81 MB.</p>
+      <h1><span data-for="other nowindows nolinux">Download<br>Onemory</span><span data-for="mac intel">Onemory<br>for Mac</span><span data-for="windows winarm">Onemory<br>for Windows</span><span data-for="linux">Onemory<br>for Linux</span></h1>
+
+      <p class="say" data-for="other">For Mac, Windows and Linux computers. Choose the file for yours. Phones and tablets cannot open it.</p>
+      <p class="say" data-for="nowindows">There is no file for this Windows. Onemory needs a 64-bit Windows 10 or 11. These are the files for other computers.</p>
+      <p class="say" data-for="nolinux">There is no file for this Linux computer. Onemory needs a 64-bit processor by Intel or AMD. These are the files for other computers.</p>
+      <ul class="files" data-for="other nowindows nolinux">
+        <li><a href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory.dmg">Mac with Apple silicon</a> <span>M1 or newer, macOS 13.5 or later</span></li>
+        <li><a href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Intel.dmg">Mac with an Intel processor</a> <span>macOS 13.5 or later</span></li>
+        <li><a href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Windows.exe">Windows</a> <span>10 or 11, 64-bit</span></li>
+        <li><a href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Linux.deb">Ubuntu or Debian</a> <span>Ubuntu 22.04 or later, Debian 12, 64-bit</span></li>
+        <li><a href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Linux.AppImage">Linux, as an AppImage</a> <span>One file that needs no installing, 64-bit</span></li>
+      </ul>
+
+      <p class="say" data-for="mac">For macOS 13.5 or later. The button is for Macs with Apple silicon, M1 or newer.</p>
+      <p class="go" data-for="mac"><a class="button" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory.dmg">Download Onemory.dmg</a> <a class="plain" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Intel.dmg">For Intel Macs</a></p>
+
+      <p class="say" data-for="intel">For macOS 13.5 or later. The button is for Macs with an Intel processor, like this one.</p>
+      <p class="go" data-for="intel"><a class="button" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Intel.dmg">Download Onemory-Intel.dmg</a> <a class="plain" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory.dmg">For Apple silicon</a></p>
+
+      <p class="say" data-for="windows">For 64-bit Windows 10 or 11. It is installed for you alone, so it needs no administrator.</p>
+      <p class="say" data-for="winarm">For 64-bit Windows 10 or 11. The file is made for processors by Intel and AMD. This computer has an ARM processor, and the file has not been tried on one.</p>
+      <p class="go" data-for="windows winarm"><a class="button" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Windows.exe">Download Onemory-Windows.exe</a></p>
+
+      <p class="say" data-for="linux">For 64-bit processors by Intel and AMD. The button is for Ubuntu 22.04 or later and Debian 12. The AppImage is one file that needs no installing.</p>
+      <p class="go" data-for="linux"><a class="button" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Linux.deb">Download Onemory-Linux.deb</a> <a class="plain" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/Onemory-Linux.AppImage">AppImage</a></p>
+
+      <p class="facts"><span id="version" role="status">Every version and its files are on GitHub.</span> <a class="plain" id="notes" href="https://github.com/me-sayanghosh/onemory-releases/releases/latest">What is in this version</a></p>
+      <nav class="which" aria-label="Systems"><span data-for="mac intel windows winarm linux">Another computer?</span><span data-for="other nowindows nolinux">Show only</span> <a href="#mac">Mac</a> <a href="#windows">Windows</a> <a href="#linux">Linux</a></nav>
+      <p class="unseen" id="chosen" role="status"></p>
     </section>
 
     <section class="steps" data-scene="steps" data-ground="white" aria-labelledby="steps-h">
       <h2 id="steps-h">The first time you open it</h2>
+      <div class="way" id="mac" data-for="mac intel other nowindows nolinux">
+      <h3 data-for="other nowindows nolinux">On a Mac</h3>
       <ol>
         <li><div><strong>Drag Onemory onto Applications.</strong><p>Open the file you downloaded, drag, and then open Onemory from Applications, not from the file.</p></div></li>
         <li><div><strong>macOS stops it. Close that message.</strong><p>Apple has not checked the app, because a check needs a developer account that costs money every year. macOS tells you so once for every version.</p></div></li>
         <li><div><strong>Open System Settings, Privacy &amp; Security.</strong><p>Scroll down to Onemory and click <b>Open Anyway</b>.</p></div></li>
         <li><div><strong>Click Start my memory.</strong><p>There is no account to make and no password to choose. Then <a href="/guide/#connect">connect your tools</a>.</p></div></li>
       </ol>
+      </div>
+      <div class="way" id="windows" data-for="windows winarm other nowindows nolinux">
+      <h3 data-for="other nowindows nolinux">On Windows</h3>
+      <ol>
+        <li><div><strong>Open Onemory-Windows.exe.</strong><p>If your browser asks whether to keep the file, keep it.</p></div></li>
+        <li><div><strong>Windows stops it. Click More info.</strong><p>Then click <b>Run anyway</b>. Windows does not know who made the app, because the file is not signed: a certificate for that costs money every year.</p></div></li>
+        <li><div><strong>Go through the installer.</strong><p>It installs Onemory for your account only. Then open Onemory from the Start menu.</p></div></li>
+        <li><div><strong>Click Start my memory.</strong><p>There is no account to make and no password to choose. Then <a href="/guide/#connect">connect your tools</a>.</p></div></li>
+      </ol>
+      </div>
+      <div class="way" id="linux" data-for="linux other nowindows nolinux">
+      <h3 data-for="other nowindows nolinux">On Linux</h3>
+      <ol>
+        <li><div><strong>Open a terminal where the file is.</strong><p>Most browsers put it in Downloads:</p><pre><code>cd ~/Downloads</code></pre></div></li>
+        <li><div><strong>Install the .deb, or let the AppImage run.</strong><p>For Onemory-Linux.deb, on Ubuntu and Debian:</p><pre><code>sudo apt install ./Onemory-Linux.deb</code></pre><p>For Onemory-Linux.AppImage. Move it first to a folder where it can stay:</p><pre><code>chmod +x Onemory-Linux.AppImage
+./Onemory-Linux.AppImage</code></pre></div></li>
+        <li><div><strong>Open Onemory.</strong><p>After installing the .deb it is among your applications. The AppImage has opened already.</p></div></li>
+        <li><div><strong>Click Start my memory.</strong><p>There is no account to make and no password to choose. Then <a href="/guide/#connect">connect your tools</a>.</p></div></li>
+      </ol>
+      </div>
     </section>
 
     <section class="others" data-scene="others" data-ground="cobalt" aria-labelledby="others-h">
@@ -64,9 +113,22 @@
       <div class="two">
         <div>
           <h3>Check the file</h3>
-          <p>Each release lists the SHA-256 of its files in <code>SHA256SUMS</code>. With that file beside your download, run this in Terminal:</p>
-          <pre><code>shasum -a 256 --ignore-missing -c SHA256SUMS</code></pre>
-          <p>It should say <code>OK</code> after the name of your file. That shows the file is the one on the release page. It does not replace a check by Apple.</p>
+          <p>Each release lists the SHA-256 of its files in <code><a href="https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/SHA256SUMS">SHA256SUMS</a></code>. Put that file beside your download.</p>
+          <div data-for="mac intel other nowindows nolinux">
+            <p>On a Mac, run this in Terminal, in the same folder:</p>
+            <pre><code>shasum -a 256 --ignore-missing -c SHA256SUMS</code></pre>
+          </div>
+          <div data-for="linux other nowindows nolinux">
+            <p>On Linux, run this in a terminal, in the same folder:</p>
+            <pre><code>sha256sum --ignore-missing -c SHA256SUMS</code></pre>
+          </div>
+          <p data-for="mac intel linux other nowindows nolinux">It should say <code>OK</code> after the name of your file.</p>
+          <div data-for="windows winarm other nowindows nolinux">
+            <p>On Windows, run this in PowerShell, in the same folder:</p>
+            <pre><code>Get-FileHash Onemory-Windows.exe</code></pre>
+            <p>Compare the hash with the line for that file in SHA256SUMS. Capital and small letters mean the same.</p>
+          </div>
+          <p>This shows that the file is the one on the release page. It does not replace a signature.</p>
         </div>
         <div>
           <h3>Newer versions</h3>

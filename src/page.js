@@ -75,19 +75,3 @@ if ($('.hang')) {
 } else {
   await stage({ route: margin, write: 1100 })
 }
-
-const version = $('#version')
-if (version) {
-  const { newest } = await import('./releases.js')
-  const got = await newest()
-  const button = $('#dmg')
-  // No link to a file that is not there.
-  if (got.state === 'none' || got.intel === false) $('#intel').hidden = true
-  if (got.state === 'out') version.textContent = `Version ${got.version}${got.date ? `, ${got.date}` : ''}${got.size ? `, ${got.size}` : ''}`
-  else if (got.state === 'none') {
-    version.textContent = 'The first version is not out yet. It will appear here on the day it is.'
-    $('#notes').hidden = true
-    button.textContent = 'See the releases page'
-    button.href = 'https://github.com/me-sayanghosh/onemory-releases/releases'
-  } else version.textContent = 'GitHub did not say which version is the newest. The button still gets it.'
-}

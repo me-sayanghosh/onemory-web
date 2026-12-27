@@ -26,6 +26,16 @@ a { color: inherit; text-decoration-thickness: 0.09em; text-underline-offset: 0.
 a:hover { text-decoration-thickness: 0.16em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 [hidden] { display: none !important; }
+/* What is meant for some systems only; src/system.js says which one this is. Without it, all of 'other' is there. */
+[data-system=mac] [data-for]:not([data-for~=mac]),
+[data-system=intel] [data-for]:not([data-for~=intel]),
+[data-system=windows] [data-for]:not([data-for~=windows]),
+[data-system=winarm] [data-for]:not([data-for~=winarm]),
+[data-system=linux] [data-for]:not([data-for~=linux]),
+[data-system=nowindows] [data-for]:not([data-for~=nowindows]),
+[data-system=nolinux] [data-for]:not([data-for~=nolinux]),
+[data-system=other] [data-for]:not([data-for~=other]),
+html:not([data-system]) [data-for]:not([data-for~=other]) { display: none !important; }
 
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--white); border-radius: 999px; }

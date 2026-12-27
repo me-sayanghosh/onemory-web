@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { headersFor, readHeaders } from '../tools/serve.mjs'
+import { FILES } from '../src/releases.js'
 import { narrow, wide } from '../tools/word.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -38,8 +39,8 @@ test('links to other sites go only where they should', () => {
   for (const [page, h] of Object.entries(html)) {
     for (const link of attrs(h, 'href')) if (/^https?:/.test(link)) assert.ok(allowed.some((a) => link.startsWith(a)), `${page}: ${link}`)
   }
-  assert.ok(html['download/index.html'].includes('/releases/latest/download/Onemory.dmg'))
-  assert.ok(html['download/index.html'].includes('/releases/latest/download/Onemory-Intel.dmg'))
+  for (const name of FILES) assert.ok(html['download/index.html'].includes(`"https://github.com/me-sayanghosh/onemory-releases/releases/latest/download/${name}"`), name)
+  for (const [, name] of html['download/index.html'].matchAll(/\/latest\/download\/([^"]+)/g)) assert.ok(FILES.includes(name), name)
   assert.match(text('_redirects'), /^\/download-latest https:\/\/github\.com\/me-sayanghosh\/onemory-releases\/releases\/latest\/download\/Onemory\.dmg 302$/m)
 })
 
@@ -95,6 +96,13 @@ test('nothing on a page is refused by its own security policy', () => {
   }
 })
 
+test('nothing says that there is no download for a system, or speaks of a Mac where every computer is meant', () => {
+  for (const [page, h] of Object.entries(html)) {
+    assert.ok(!/not yet for/i.test(h), page)
+    assert.ok(!/\b(your|this|another) Mac\b/i.test(h), page)
+  }
+})
+
 test('the drawn word is the one tools/word.mjs writes, in the page and in the share picture', () => {
   assert.ok(html['index.html'].includes(`id="word-wide" d="${wide()}"`))
   assert.ok(html['index.html'].includes(`id="word-narrow" d="${narrow()}"`))
@@ -108,7 +116,7 @@ test('the first page is light', () => {
     seen.add(p)
     if (p.endsWith('.js')) for (const [, m] of text(p).matchAll(/from '\.\/([^']+)'/g)) add(join(dirname(p), m))
   }
-  for (const p of ['styles.css', 'home.css', 'src/boot.js', 'src/home.js', 'assets/mark.svg', 'assets/fonts/onest.woff2', 'favicon.ico']) add(p)
+  for (const p of ['styles.css', 'home.css', 'src/boot.js', 'src/system.js', 'src/home.js', 'assets/mark.svg', 'assets/fonts/onest.woff2', 'favicon.ico']) add(p)
   let bytes = 0
   for (const p of seen) { const b = readFileSync(join(root, p)); bytes += /\.(woff2|ico|png)$/.test(p) ? b.length : gzipSync(b).length }
   assert.ok(bytes < 100_000, `${Math.round(bytes / 1000)} KB`)

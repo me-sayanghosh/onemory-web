@@ -1,13 +1,15 @@
 // Looks at every page in one browser and says what does not fit. Playwright is not part of this repository: give the
 // path of a playwright-core whose browsers are already on the computer.
-//   node tools/browsers.mjs <path of playwright-core> webkit|firefox [folder for pictures] [only this size]
+//   node tools/browsers.mjs <path of playwright-core> webkit|firefox|chrome [folder for pictures] [only this size]
+// Every page is looked at as this computer shows it, and the download page also as Windows, Linux and a phone would.
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
+import { FILES } from '../src/releases.js'
 import { serve } from './serve.mjs'
 
 const [where, name = 'webkit', out, only] = process.argv.slice(2)
-if (!where) { console.error('Usage: node tools/browsers.mjs <path of playwright-core> webkit|firefox [folder] [size]'); process.exit(2) }
+if (!where) { console.error('Usage: node tools/browsers.mjs <path of playwright-core> webkit|firefox|chrome [folder] [size]'); process.exit(2) }
 const playwright = createRequire(import.meta.url)(resolve(where))
 const PAGES = { home: '/', download: '/download/', guide: '/guide/', privacy: '/privacy/', lost: '/nothing/here' }
 const iphone = playwright.devices['iPhone 13'].userAgent
@@ -20,6 +22,14 @@ const SIZES = {
   768: { viewport: { width: 768, height: 1024 }, ...phone, deviceScaleFactor: 2 },
   1280: { viewport: { width: 1280, height: 800 } },
   1920: { viewport: { width: 1920, height: 1080 } }
+}
+
+// Which computers the download page is shown to besides this one, by what their browsers say.
+const OTHERS = {
+  windows: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0',
+  linux: 'Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0',
+  none: 'Mozilla/5.0 (X11; Linux aarch64; rv:146.0) Gecko/20100101 Firefox/146.0',
+  phone: iphone
 }
 
 /** Runs in the page: what sticks out, what lies over something else, and what is too small for a finger. */
@@ -71,16 +81,20 @@ function look(touch) {
 
 const server = await serve(0)
 const site = `http://127.0.0.1:${server.address().port}`
-const browser = await playwright[name].launch()
+const browser = await (name === 'chrome' ? playwright.chromium.launch({ channel: 'chrome' }) : playwright[name].launch())
 let wrong = 0
 if (out) mkdirSync(out, { recursive: true })
 for (const [size, options] of Object.entries(SIZES)) {
   if (only && only !== size) continue
   const context = await browser.newContext(options)
   // No version is asked of GitHub, so that nothing here depends on the network.
-  await context.route('https://api.github.com/**', (r) => r.fulfill({ status: 200, json: { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Onemory.dmg', size: 81e6 }, { name: 'Onemory-Intel.dmg', size: 84e6 }] }, headers: { 'access-control-allow-origin': '*' } }))
-  for (const [title, path] of Object.entries(PAGES)) {
+  await context.route('https://api.github.com/**', (r) => r.fulfill({ status: 200, json: { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: FILES.map((name) => ({ name, size: 81e6 })) }, headers: { 'access-control-allow-origin': '*' } }))
+  const visits = [...Object.entries(PAGES), ...Object.keys(OTHERS).map((who) => [`download-${who}`, PAGES.download, OTHERS[who]])]
+  for (const [title, path, ua] of visits) {
     const page = await context.newPage(), bad = []
+    if (ua) await page.addInitScript((said) => {
+      for (const [k, v] of Object.entries({ userAgent: said, userAgentData: undefined, platform: '', maxTouchPoints: 0 })) Object.defineProperty(navigator, k, { get: () => v })
+    }, ua)
     page.on('console', (m) => { if (/error|warning/.test(m.type()) && !(title === 'lost' && /404/.test(m.text()))) bad.push(`console: ${m.text()}`) })
     page.on('pageerror', (e) => bad.push(`error: ${e.message}`))
     page.on('requestfailed', (r) => bad.push(`failed: ${r.url()} ${r.failure()?.errorText}`))

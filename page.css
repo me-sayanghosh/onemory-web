@@ -36,10 +36,17 @@ pre code { font-size: inherit; }
 /* Download */
 .offer { min-height: min(100svh, 960px); display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px clamp(50px, 7vh, 90px); }
 .offer h1 { font-size: clamp(3.4rem, 10vw, 10.5rem); letter-spacing: -0.055em; line-height: 0.88; }
+/* A longer word, whose d would run into the y above it, and which stops before what hangs beside it. */
+[data-system^=win] .offer h1 { font-size: clamp(3.4rem, 8.6vw, 9rem); line-height: 1; }
 .offer .say { margin-top: 28px; max-width: 25em; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.42; }
 .offer .go { margin-top: 30px; }
 .offer .button { font-size: 1.375rem; }
-.offer #version { margin-top: 18px; min-height: 1.5em; }
+.offer .files { margin-top: 26px; font-size: 1.0625rem; }
+.offer .files a { display: inline-block; padding-block: 8px; margin-right: 10px; font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; }
+.offer .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 26px; margin-top: 12px; min-height: 1.5em; }
+.which { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; font-weight: 600; }
+.which a { padding: 10px 0; font-weight: 700; text-decoration: none; }
+.which a:hover, .which a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.14em; }
 /* It hangs clear of the links in the header. */
 .hang { position: absolute; top: 0; right: max(30vw, 340px); width: 2px; height: clamp(230px, 47vh, 470px); }
 .hang img { position: absolute; left: -100px; bottom: -180px; z-index: 4; width: 200px; height: 200px; transform-origin: 50% 12%; cursor: grab; touch-action: pan-y; -webkit-user-drag: none; }
@@ -48,6 +55,9 @@ pre code { font-size: inherit; }
 .steps { background: var(--white); padding-block: clamp(90px, 10vw, 170px); }
 .steps h2, .others h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 .steps ol { list-style: none; margin-top: clamp(50px, 6vw, 90px); counter-reset: step; }
+.steps h3 { margin-top: clamp(60px, 7vw, 110px); font-weight: 800; font-size: clamp(2.1rem, 4.2vw, 3.9rem); letter-spacing: -0.045em; line-height: 1; }
+.steps h3 + ol { margin-top: clamp(24px, 3vw, 44px); }
+.steps pre { margin-top: 10px; max-width: 38em; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: clamp(64px, 17vw, 270px) 1fr; padding-block: 26px; border-top: 3px solid var(--ink); align-items: baseline; }
 .steps li::before { content: counter(step); font-weight: 800; font-size: clamp(3rem, 7vw, 6.5rem); line-height: 0.8; letter-spacing: -0.05em; color: var(--cobalt); }
 .steps li strong { display: block; font-weight: 800; font-size: clamp(1.5rem, 2.9vw, 2.75rem); letter-spacing: -0.035em; line-height: 1.08; }
@@ -57,6 +67,7 @@ pre code { font-size: inherit; }
 .others h3 { font-weight: 700; font-size: 1.625rem; letter-spacing: -0.025em; line-height: 1.15; }
 .others h3 + * { margin-top: 12px; }
 .others pre { background: var(--white); color: var(--ink); margin-block: 14px; }
+.others p + div, .others div p + p, .others div + p { margin-top: 12px; }
 
 /* Nothing here */
 .lost { min-height: 100svh; padding-top: 110px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(50px, 9vh, 110px); }
@@ -79,6 +90,11 @@ pre code { font-size: inherit; }
   /* The words begin under what hangs, however long they are. */
   .offer { min-height: 100svh; padding-top: calc(22vh + 132px); }
   .offer h1 { font-size: 16.5vw; }
+  [data-system^=win] .offer h1 { font-size: 15.6vw; }
+  .offer .files li + li { margin-top: 8px; }
+  .offer .files a { padding-bottom: 4px; }
+  .offer .files span { display: block; }
+  .which { gap: 0 16px; }
   .offer .button { font-size: 1.25rem; }
   .lost h1 { font-size: 16vw; }
   .hang { left: min(98px, 56vw - 112px); right: auto; height: 22vh; }
