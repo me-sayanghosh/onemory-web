@@ -71,6 +71,7 @@ function word({ line, narrow, scene, S, vw, edge }) {
   // The last part of the tail narrows to the string of the rest of the page.
   const tail = narrow ? 26 : 36
   pts.forEach((p, i) => { line.width(S + (32 * k - S) * Math.min(1, Math.max(0, (pts.length - i) / tail))).to(p) })
+  line.mark('word')
   line.width(S)
   const [x, y] = pts[pts.length - 1], h = scene.hero.bottom - y
   if (narrow) {

@@ -242,4 +242,10 @@ export class Line {
     while (b - a > 1) { const m = (a + b) >> 1; if (T[m] <= t) a = m; else b = m }
     return a + (t - T[a]) / (T[b] - T[a] || 1)
   }
+
+  /**
+   * Where the end of the string belongs when the reader sees down to `depth`. The name at the top is always written to
+   * its last letter, also in a window lower than the word, such as a small phone on its side.
+   */
+  goal(depth) { return Math.max(this.at.word ?? 0, this.find(depth)) }
 }

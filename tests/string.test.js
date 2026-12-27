@@ -36,6 +36,16 @@ test('the end of the string never goes back while the reader goes on', () => {
   assert.equal(l.find(2000), l.n - 1)
 })
 
+test('the name is written to its last letter, also in a window lower than the word', () => {
+  const word = fromSvg(wide(), 7), low = Math.min(...word.map((p) => p[1])) + 60
+  const l = new Line(8).to(...word).mark('word').to([1000, 600], [600, 980]).mark('all').build(scene)
+  assert.ok(l.find(low) < l.at.word - 100, 'the line is still in the middle of the name at this height')
+  assert.equal(l.goal(low), l.at.word)
+  assert.equal(l.goal(900), l.find(900), 'further down it goes with the reader')
+  assert.ok(l.goal(900) > l.at.word)
+  assert.equal(new Line(8).to([0, 0], [0, 900]).mark('all').build(scene).goal(0), 0, 'the other pages have no name')
+})
+
 test('what GitHub says about the newest version', () => {
   const out = { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Onemory.dmg', size: 84_600_000 }] }
   assert.deepEqual(read(200, out), { state: 'out', version: '0.1.0', date: '2 January 2027', size: '85 MB', intel: false })

@@ -36,7 +36,7 @@ export async function stage({ route, write = 1900, ahead = 0.78, first = 1.05, t
     deep = new Float32Array(line.n)
     for (let i = 0, m = -1e9; i < line.n; i++) deep[i] = m = Math.max(m, line.Y[i])
     pageEnd = Math.max(1, root.scrollHeight - vh)
-    start = Math.floor(line.find(reach(0)))
+    start = Math.floor(line.goal(reach(0)))
   }
 
   /** The first step of the string that is still worth drawing. */
@@ -48,7 +48,7 @@ export async function stage({ route, write = 1900, ahead = 0.78, first = 1.05, t
 
   function lay(dt) {
     if (still) { rope.pull(line.n - 1, line.n); return }
-    const want = line.find(reach(window.scrollY))
+    const want = line.goal(reach(window.scrollY))
     if (written < 1) {
       written = clamp((performance.now() - begun) / write)
       const t = written, k = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2
@@ -68,14 +68,14 @@ export async function stage({ route, write = 1900, ahead = 0.78, first = 1.05, t
 
   function again() {
     measure()
-    if (written >= 1) { end = line.find(reach(window.scrollY)); lay(0) }
+    if (written >= 1) { end = line.goal(reach(window.scrollY)); lay(0) }
     rope.snap()
   }
 
   /** The words moved a little, or the string goes another way: it swings over by itself. */
   function changed() {
     measure()
-    end = line.find(reach(window.scrollY))
+    end = line.goal(reach(window.scrollY))
     lay(0)
     rope.settle()
     rope.wake(400)
@@ -83,7 +83,7 @@ export async function stage({ route, write = 1900, ahead = 0.78, first = 1.05, t
 
   await document.fonts.load('800 40px Onest').catch(() => {})
   measure()
-  if (!still && write && window.scrollY < 40) { written = 0; begun = performance.now() + 150 } else end = line.find(reach(window.scrollY))
+  if (!still && write && window.scrollY < 40) { written = 0; begun = performance.now() + 150 } else end = line.goal(reach(window.scrollY))
   root.classList.add('strung')
   measure()
   lay(0); rope.snap()
