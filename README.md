@@ -44,7 +44,7 @@ project once with `npx wrangler pages project create onemory --production-branch
 If it gets another address, change it in the pages, `sitemap.xml` and `robots.txt`.
 
 A new version of the app needs no change here. The download page reads it from the releases repository and expects a file
-called `Onemory.dmg` in it; until there is one, the page says that the first version is not out yet. `/download-latest`
+called `Onemory.dmg` in it, and `Onemory-Intel.dmg` beside it for Intel Macs; until there is one, the page says that the first version is not out yet. `/download-latest`
 goes straight to that file.
 
 `_headers` allows scripts, styles, fonts and pictures from the site only, and one connection: to GitHub, for the version.

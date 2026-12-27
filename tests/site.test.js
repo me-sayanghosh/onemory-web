@@ -39,6 +39,7 @@ test('links to other sites go only where they should', () => {
     for (const link of attrs(h, 'href')) if (/^https?:/.test(link)) assert.ok(allowed.some((a) => link.startsWith(a)), `${page}: ${link}`)
   }
   assert.ok(html['download/index.html'].includes('/releases/latest/download/Onemory.dmg'))
+  assert.ok(html['download/index.html'].includes('/releases/latest/download/Onemory-Intel.dmg'))
   assert.match(text('_redirects'), /^\/download-latest https:\/\/github\.com\/me-sayanghosh\/onemory-releases\/releases\/latest\/download\/Onemory\.dmg 302$/m)
 })
 

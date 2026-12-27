@@ -1,6 +1,7 @@
 // The newest version, asked of GitHub by the visitor's browser, so that a release needs no change here.
 export const REPO = 'me-sayanghosh/onemory-releases'
 export const FILE = 'Onemory.dmg'
+export const INTEL = 'Onemory-Intel.dmg'
 
 /** What GitHub said, in the words the page needs. `state` is 'out', 'none' (no version yet) or 'unknown'. */
 export function read(status, body) {
@@ -14,7 +15,8 @@ export function read(status, body) {
     state: 'out',
     version,
     date: isNaN(day) ? '' : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(day),
-    size: file.size > 0 ? `${Math.max(1, Math.round(file.size / 1e6))} MB` : ''
+    size: file.size > 0 ? `${Math.max(1, Math.round(file.size / 1e6))} MB` : '',
+    intel: body.assets.some((a) => a?.name === INTEL)
   }
 }
 

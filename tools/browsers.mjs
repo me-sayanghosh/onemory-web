@@ -78,7 +78,7 @@ for (const [size, options] of Object.entries(SIZES)) {
   if (only && only !== size) continue
   const context = await browser.newContext(options)
   // No version is asked of GitHub, so that nothing here depends on the network.
-  await context.route('https://api.github.com/**', (r) => r.fulfill({ status: 200, json: { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Onemory.dmg', size: 81e6 }] }, headers: { 'access-control-allow-origin': '*' } }))
+  await context.route('https://api.github.com/**', (r) => r.fulfill({ status: 200, json: { tag_name: 'v0.1.0', published_at: '2027-01-02T10:00:00Z', assets: [{ name: 'Onemory.dmg', size: 81e6 }, { name: 'Onemory-Intel.dmg', size: 84e6 }] }, headers: { 'access-control-allow-origin': '*' } }))
   for (const [title, path] of Object.entries(PAGES)) {
     const page = await context.newPage(), bad = []
     page.on('console', (m) => { if (/error|warning/.test(m.type()) && !(title === 'lost' && /404/.test(m.text()))) bad.push(`console: ${m.text()}`) })
