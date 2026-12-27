@@ -31,6 +31,7 @@ string: take hold of it anywhere, pull, and let go. [`docs/storyboard.md`](docs/
 | `src/releases.js` | the newest version, asked of GitHub by the visitor's browser |
 | `tools/word.mjs` | the letters of the name; after a change run `npm run word` |
 | `tools/pictures.sh` | draws `assets/share.png` and the icons again, on a Mac with Google Chrome |
+| `tools/browsers.mjs` | looks at every page in WebKit or Firefox at seven sizes, with a `playwright-core` from elsewhere |
 | `tools/deploy.sh` | publishes only what a visitor needs; `--dry` writes it to `dist` instead |
 
 The string is worked out only near the window, and nothing runs while it lies still. With reduced motion the whole line is
