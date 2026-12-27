@@ -39,3 +39,7 @@ test('words stay clear of the camera of a phone on its side, and commands can be
   assert.match(css('styles.css'), /--m: max\([^;]*safe-area-inset-left[^;]*safe-area-inset-right/)
   assert.match(css('page.css'), /pre code \{ font-size: inherit/)
 })
+
+test('a button can still be seen as one when the visitor chooses all colours', () => {
+  assert.match(css('styles.css'), /forced-colors: active\) \{ \.button \{ border:/)
+})

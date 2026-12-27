@@ -16,6 +16,7 @@ h2 { font-size: clamp(3rem, 7.2vw, 7.25rem); }
 .hero { min-height: min(100svh, 1300px); display: flex; gap: 34px; flex-direction: column; justify-content: space-between; padding-top: clamp(84px, 13vh, 170px); padding-bottom: clamp(30px, 5.5vh, 64px); }
 .word { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--cobalt); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; }
 .word.narrow { display: none; }
+@media (forced-colors: active) { .word { stroke: CanvasText; } }
 .js.moves .word, .strung .word { visibility: hidden; }
 .lead { max-width: min(46%, 46rem); }
 .say { font-weight: 800; font-size: clamp(1.75rem, 3.35vw, 3.5rem); letter-spacing: -0.035em; line-height: 1.06; }

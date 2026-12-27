@@ -52,6 +52,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .button.sun { background: var(--marigold); color: var(--ink); }
 .button.sun:active { background: var(--white); }
 .button.sun:focus-visible { outline-color: var(--white); }
+@media (forced-colors: active) { .button { border: 2px solid; } }
 .plain { font-weight: 700; padding: 0.8em 0; display: inline-block; }
 
 /* What hangs in a row: a button and a quieter link. */

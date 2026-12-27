@@ -26,6 +26,11 @@ export async function stage({ route, write = 1900, ahead = 0.78, first = 1.05, t
     const vw = root.clientWidth, vh = window.innerHeight
     if (vw !== rope.vw || vh > (rope.vh ?? 0) || vh < rope.vh * 0.8) rope.size(vw, vh)
     const made = route()
+    // Someone who chose the colours of everything gets the string in the colour of their text.
+    if (matchMedia('(forced-colors: active)').matches) {
+      const { color, backgroundColor } = getComputedStyle(document.body)
+      for (const s of made.scenes) { s.string = color; s.twist = backgroundColor }
+    }
     line = made.line
     rope.lay(line, made.scenes, made.letters)
     deep = new Float32Array(line.n)
